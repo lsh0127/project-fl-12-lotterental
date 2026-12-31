@@ -1,1 +1,1 @@
-# project-fl-12-lotterental
+### 12. 롯데렌탈 중고차 플랫폼 구축
