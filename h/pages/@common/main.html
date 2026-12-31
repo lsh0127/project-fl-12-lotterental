@@ -1,0 +1,1973 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<title>롯데오토옥션글로벌</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<meta name="author" content="LOTTE auto Global">
+	<meta name="description" content="롯데오토옥션글로벌, 중고차, 옥션">
+	<meta name="keywords" content="롯데오토옥션글로벌, 중고차, 옥션">
+	<link rel="stylesheet" href="../../assets/css/import.css">
+	<script src="../../assets/libs/jquery-2.1.3.min.js"></script>
+	<script src="../../assets/libs/jquery-ui.min.js"></script>
+	<script src="../../assets/libs/swiper-bundle.min.js"></script>
+	<script src="../../assets/js/ui_common.js"></script>
+	<script>
+		$(window).on('scroll', function () {
+			if ($(window).scrollTop() < 10) {
+				$('.ui-main header').removeClass('is-scroll');
+			} else {
+				$('.ui-main header').addClass('is-scroll');
+			}
+		});
+
+		$(function(){
+			// swiper - visual
+			var swiperMainVisual = new Swiper('.swiperMainVisual', {
+				loop: true,
+				spaceBetween: 0,
+				speed: 1000,
+				effect: 'fade',
+				initialSlide: 0,
+				pagination: {
+					el: '.swiper-pagination',
+					type: 'fraction',
+				},
+				navigation: {
+					prevEl: '.swiper-button-prev',
+					nextEl: '.swiper-button-next',
+				},
+				autoplay: {
+					delay: 8000,
+					disableOnInteraction: false,
+				},
+				on: {
+					init: function(){
+						$('.swiperMainVisual .btn-autoplay').on('click', function(){
+							if ($(this).hasClass('is-active')){
+								swiperMainVisual.autoplay.stop();
+								$(this).removeClass('is-active');
+							} else {
+								swiperMainVisual.autoplay.start();
+								$(this).addClass('is-active');
+							}
+							return false;
+						});
+					},
+					transitionStart: function(){
+						if ($('.swiperMainVisual .swiper-slide-active').hasClass('white')){
+							$('header').addClass('white');
+						} else {
+							$('header').removeClass('white');
+						}
+					},
+				}
+			});
+			
+			// swiper - recommends
+			var swiperMainRecommends = new Swiper('.swiperMainRecommends', {
+				loop: true,
+				paginationClickable: true,
+				slidesPerView: 4,
+				spaceBetween: 30,
+				navigation: {
+					prevEl: '.swiper-button-prev',
+					nextEl: '.swiper-button-next',
+				},
+			});
+
+			// swiper - trend
+			var swiperMainTrend = new Swiper('.swiperMainTrend', {
+				slidesPerView: 2,
+				grid: {
+					rows: 2,
+				},
+				spaceBetween: 30,
+				navigation: {
+					prevEl: '.swiper-button-prev',
+					nextEl: '.swiper-button-next',
+				},
+			});
+
+			// swiper - bestThumb
+			var swiperMainBestThumb = new Swiper(".swiperMainBestThumb", {
+				slidesPerView: 5,
+				direction: "vertical",
+			});
+			
+			// swiper - best
+			var swiperMainBest = new Swiper('.swiperMainBest', {
+				loop: true,
+				spaceBetween: 80,
+				slidesPerView: 1,
+				autoplay: {
+					delay: 4000,
+					disableOnInteraction: false,
+				},
+				thumbs: {
+					swiper: swiperMainBestThumb,
+				},
+			});
+
+			$(window).on('scroll', function(){
+				var $secGuide = $('.section-guide .o-wrap');
+				var $secAuction = $('.section-auction');
+
+				var transitionEnd = 'transitionend webkitTransitionEnd oTransitionEnd otransitionend'; // css transition 완료 감지
+				var winHgt = $(window).height(),
+					winScrTop = $(this).scrollTop();
+
+				var SGTop = $secGuide.offset().top,
+					SGHgt = parseInt($secGuide.outerHeight()) / 2;
+
+				var SATop = $secAuction.offset().top,
+					SAHgt = parseInt($secAuction.outerHeight()) - 200;
+
+				if (winScrTop > (SGTop+SGHgt-winHgt) && (SGTop > winScrTop) && (winScrTop+winHgt > SGTop+SGHgt)){
+					$secGuide.one(transitionEnd, function(){
+						$(this).addClass('is-after-screen');
+					});
+					$secGuide.addClass('is-screen');
+				} else {
+					$secGuide.removeClass('is-screen is-after-screen');
+				}
+
+				if (winScrTop > (SATop+SAHgt-winHgt) && (SATop > winScrTop) && (winScrTop+winHgt > SATop+SAHgt)){
+					if ($('.swiperMainAuction').hasClass('is-screen') == false){
+						$('.swiperMainAuction').addClass('is-screen');
+						fnSwiper('.swiperMainAuction');
+					}
+				}
+			});
+			mainSearchTyping();
+		});
+
+		function fnSwiper(obj) {
+			// swiper - auction
+			var swiperMainAuction = new Swiper(obj, {
+				loop: true,
+				centeredSlides: true,
+				slidesPerView: 5,
+				spaceBetween: 30,
+				initialSlide: 0,
+				slideToClickedSlide: true,
+				autoplay: {
+					delay: 4000,
+					disableOnInteraction: false,
+					pauseOnMouseEnter: true,
+				},
+				navigation: {
+					prevEl: '.swiper-button-prev',
+					nextEl: '.swiper-button-next',
+				},
+				on: {
+					init: function(){
+						// this.slideTo(1, 100);
+						counterAuctionPrice('init');
+					},
+					transitionStart: function(){
+						counterAuctionPrice();
+					},
+				},
+			});
+		}
+
+		/*
+		var lazy = function(target){
+			var obj = target;
+			var objTop = obj.offset().top,
+				objHgt = parseInt(obj.outerHeight()) / 2;
+			var	winHgt = $(window).height(),
+				winScrTop = $(this).scrollTop();
+			var transitionEnd = 'transitionend webkitTransitionEnd oTransitionEnd otransitionend'; // css transition 완료 감지
+
+			if (winScrTop > (objTop+objHgt-winHgt) && (objTop > winScrTop) && (winScrTop+winHgt > objTop+objHgt)){
+				obj.one(transitionEnd, function(){
+					$(this).addClass('is-after-screen');
+				});
+				obj.addClass('is-screen');
+			} else {
+				obj.removeClass('is-screen is-after-screen');
+			}
+		};
+
+		var guide = function(){
+			var aaa = $('.section-guide .o-wrap');
+			lazy(aaa);
+		};
+
+		var auction = function(){
+			var bbb = $('.section-auction .swiper');
+			lazy(bbb);
+			
+		};
+		*/
+
+		function counterAuctionPrice(init, target){
+			if(init === 'init'){
+				$('.swiperMainAuction [data-count]').each(function(){
+					$(this).text(numberWithCommas($(this).attr('data-count')));
+				});
+			}
+			var $this = $('.swiperMainAuction .swiper-slide-active [data-count]'),
+				countTo = $this.attr('data-count');
+
+			$({countNum: 0}).animate({
+				countNum: countTo 
+			},
+			{
+				duration: 1000,
+				easing: 'linear',
+				step: function(){
+					$this.text(numberWithCommas(Math.floor(this.countNum)));
+				},
+				complete: function(){
+					$this.text(numberWithCommas(this.countNum));
+				}
+			});
+			function numberWithCommas(x) {
+				return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+			}
+		}
+
+		const countAuctionTimer = function (id, date) {
+			var _vDate = new Date(date);
+			var _second = 1000;
+			var _minute = _second * 60;
+			var _hour = _minute * 60;
+			var _day = _hour * 24;
+			var timer;
+
+			function showRemaining() {
+				var now = new Date();
+				var distDt = _vDate - now;
+
+				if (distDt < 0) {
+					clearInterval(timer);
+					$('.section-auction .count-time').text('해당 이벤트가 종료 되었습니다!');
+					return;
+				}
+
+				var days = Math.floor(distDt / _day);
+				var hours = Math.floor((distDt % _day) / _hour);
+				var minutes = Math.floor((distDt % _hour) / _minute);
+				var seconds = Math.floor((distDt % _minute) / _second);
+
+				days = days < 10 ? "0" + days : days;
+				hours = hours < 10 ? "0" + hours : hours;
+				minutes = minutes < 10 ? "0" + minutes : minutes;
+				seconds = seconds < 10 ? "0" + seconds : seconds;
+
+				$('.days').attr('data-count', days).text(days);
+				$('.hours').attr('data-count', hours).text(hours);
+				$('.minutes').attr('data-count', minutes).text(minutes);
+				$('.seconds').attr('data-count', seconds).text(seconds);
+			}
+			timer = setInterval(showRemaining, 1000);
+		}
+		
+		countAuctionTimer('sample02', '10/31/2022 00:00 AM');
+
+		var mainSearchTyping = function(){
+			var writer = function(){
+				var typing = document.getElementById('typing');
+				var typewriter = new Typewriter(typing, {
+					loop: true,
+					blinkSpeed: 50,
+					typingSpeed: 40,
+					deleteSpeed: 10,
+				});
+				typewriter
+					.typeString('SONATA')
+					.pauseFor(2000)
+					.deleteAll()
+					//.typeString('<br>')
+
+					.typeString('AVANTE')
+					.pauseFor(2000)
+					.deleteAll()
+					//.typeString('<br>')
+
+					.typeString('GENESIS')
+					.pauseFor(2000)
+					.start();
+			}
+
+			var $obj = $('.main-visual-wrap .o-search-wrap .type-writer');
+			var $input = $('.main-visual-wrap .o-search-wrap input[type=text]');
+			
+			$($input).on('focus', function(){
+				$obj.css({'opacity' : '0'});
+			});
+			$($input).on('focusout', function(){
+				if ($($input).val() == ''){
+					$obj.css({'opacity' : '1'});
+				} else {
+					$obj.css({'opacity' : '0'});
+				}
+				writer();
+			});
+			writer();
+		};
+	</script>
+</head>
+<body>
+	<div class="wrap ui-main">
+		<header>
+			<div class="inner">
+				<div class="top-area">
+					<h1 class="logo"><a href="#none">LOTTE auto Global</a></h1>
+					<div class="h-menu">
+						<ul>
+							<li>
+								<div class="layer-pos language">
+									<button type="button" class="btn-dropdown" component="dropdownMenu"><span class="text">Korean</span></button>
+									<div class="layer layer-dropdown">
+										<ul class="list">
+											<li><label><input type="radio" name="rdoDropdwon3"><span class="text-value">Korean</span></label></li>
+											<li><label><input type="radio" name="rdoDropdwon3"><span class="text-value">English</span></label></li>
+											<li><label><input type="radio" name="rdoDropdwon3"><span class="text-value">Spanish</span></label></li>
+											<li><label><input type="radio" name="rdoDropdwon3"><span class="text-value">Arabic</span></label></li>
+										</ul>
+									</div>
+								</div>
+							</li>
+							<li><a href="#none" class="btn-with-icon btn-signup">Sign Up</a></li>
+							<li><button type="button" class="btn-with-icon btn-login">Log In</button></li>
+							<!-- <li><button type="button" class="btn-with-icon btn-logout">LogOut</button> </li> -->
+							<li><a href="#none" class="btn-only-icon btn-cart">장바구니<i class="count">99</i></a></li>
+							<li><button type="button" class="btn-only-icon btn-alarm">알림<i class="count">3</i></button></li>
+						</ul>
+					</div>
+				</div>
+				<nav>
+					<div class="gnb">
+						<!-- ==============================
+							상태 : 메뉴 활성
+							li > a : .is-active 클래스 추가
+						============================== -->
+						<ul>
+							<li><a href="#none">Buy</a></li>
+							<li><a href="#none">Sell</a></li>
+							<li><a href="#none">Auction</a></li>
+							<li><a href="#none">Notice</a></li>
+						</ul>
+					</div>
+					<div class="lnb">
+						<ul>
+							<li>
+								<strong class="blind">Buy</strong>
+								<div>
+									<ul>
+										<li><a href="#none"><span>All Cars</span></a></li>
+										<li><a href="#none"><span>Buyer's Review</span></a></li>
+										<li><a href="#none"><span>Lotte Guarnteed</span></a></li>
+										<li><a href="#none"><span>Live Lotte</span></a></li>
+										<li><a href="#none"><span>Theme Special</span></a></li>
+									</ul>
+								</div>
+							</li>
+							<li>
+								<strong class="blind">Sell</strong>
+								<div>
+									<ul>
+										<li><a href="#none"><span>Sell export</span></a></li>
+										<li><a href="#none"><span>Seller Guide</span></a></li>
+									</ul>
+								</div>
+							</li>
+							<li>
+								<strong class="blind">Auction</strong>
+								<div>
+									<ul>
+										<li><a href="#none"><span>Live Auction</span></a></li>
+										<li><a href="#none"><span>Seller Guide</span></a></li>
+									</ul>
+								</div>
+							</li>
+							<li>
+								<strong class="blind">Notice</strong>
+								<div>
+									<ul>
+										<li><a href="#none"><span>1:1 Q&A</span></a></li>
+										<li><a href="#none"><span>Notice</span></a></li>
+										<li><a href="#none"><span>FAQ</span></a></li>
+										<li><a href="#none"><span>Manual</span></a></li>
+										<li><a href="#none"><span>Event</span></a></li>
+									</ul>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<div class="side-menu">
+						<a href="#none">#Today’s Sale</a>
+					</div>
+				</nav>
+			</div>
+		</header>
+		<aside class="quick-menu">
+			<div class="toggle-box">
+				<button type="button" class="btn-toggle"><span>Quick Menu</span></button>
+				<div class="box">
+					<div class="item">
+						<div class="swiper swiperQuick">
+							<ul class="swiper-wrapper">
+								<!-- 이미지사이즈 83x72 -->
+								<li class="swiper-slide"><button><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></button></li>
+								<li class="swiper-slide"><button><img src="../../assets/images/@temp/car-291x187-2.png" alt=""></button></li>
+								<li class="swiper-slide"><button><img src="../../assets/images/@temp/car-291x187-3.png" alt=""></button></li>
+								<li class="swiper-slide"><button><img src="../../assets/images/@temp/car-291x187-4.png" alt=""></button></li>
+							</ul>
+							<div class="swiper-button-prev"></div>
+							<div class="swiper-button-next"></div>
+						</div>
+					</div>
+					<div class="item">
+						<a href="#none" class="btn btn-usertype buyer">Buyer</a>
+					</div>
+					<div class="item">
+						<a href="#none" class="btn btn-usertype seller">Seller</a>
+					</div>
+					<div class="item">
+						<a href="#none" class="btn btn-gotop">Top</a>
+					</div>
+				</div>
+			</div>
+			<div class="box callcenter">
+				<div class="item">
+					<a href="#none" class="btn-callcenter">call center</a>
+				</div>
+				<div class="item">
+					<span class="text-time">May 20, <br>10:11(KST)</span>
+				</div>
+			</div>
+		</aside>
+		<div class="container">
+			<div class="contents">
+				<div class="outter">
+					<section class="main-visual-wrap">
+						<div class="swiper swiperMainVisual">
+							<ul class="swiper-wrapper">
+								<li class="swiper-slide slide-1 white">
+									<div class="inner">
+										<div class="slogan-box">
+											<strong class="title">LOTTE Auto Global links the world<br>A global used car company</strong>
+											<span class="text">LOTTE Auto Global presents a new paradigm<br>in the used car maket to 'create a better life for customers.'</span>
+										</div>
+									</div>
+									<span class="motion-obj"></span>
+								</li>
+								<li class="swiper-slide slide-2 white">
+									<div class="inner">
+										<div class="slogan-box">
+											<strong class="title">Take part in a used car auction<br>Where you can trust it</strong>
+											<span class="text">LOTTE Auto Global is the best used car auctioneer with <br>the best auction house in Korea</span>
+										</div>
+									</div>
+								</li>
+								<li class="swiper-slide slide-3">
+									<div class="inner">
+										<div class="slogan-box">
+											<strong class="title">Buy an eco-friendly car,<br>save our planet</strong>
+											<span class="text">LOTTE Auto Global sells eco-friendly vehicles<br>to electric vehicles as well as hybrid vehicles</span>
+										</div>
+										<div class="view-product">
+											<ul>
+												<li>
+													<a href="#none">
+														<span class="thumb"><img src="../../assets/images/@temp/car-transparen-150x95-1.png" alt=""></span>
+														<span class="title">Hyundai Kona</span>
+													</a>
+												</li>
+												<li>
+													<a href="#none">
+														<span class="thumb"><img src="../../assets/images/@temp/car-transparen-150x95-2.png" alt=""></span>
+														<span class="title">Hyundai Ioniq5</span>
+													</a>
+												</li>
+												<li>
+													<a href="#none">
+														<span class="thumb"><img src="../../assets/images/@temp/car-transparen-150x95-3.png" alt=""></span>
+														<span class="title">GM Bolt Ev</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</li>
+								<li class="swiper-slide slide-4 white">
+									<div class="inner">
+										<div class="slogan-box">
+											<strong class="title">LOTTE Auto Global links the world<br>A global used car company</strong>
+											<span class="text">LOTTE Auto Global presents a new paradigm<br>In the used car maket to creat a better life for customers.</span>
+										</div>
+									</div>
+								</li>
+							</ul>
+							<div class="util-box">
+								<div class="swiper-button-prev"></div>
+								<div class="swiper-button-next"></div>
+								<button type="button" class="btn-autoplay is-active">start</button>
+								<div class="swiper-pagination"></div>
+							</div>
+						</div>
+						<div class="o-search-wrap ">
+							<div class="inner">
+								<div class="form-autocomplete">
+									<div class="search-box">
+										<fieldset>
+											<legend>검색</legend>
+											<input type="text">
+											<button type="button">검색</button>
+										</fieldset>
+										<strong class="title-extend">Extend the Search</strong>
+										<!-- 타이핑효과 플러그인 -->
+										<script src="../../assets/libs/typewriter.js"></script>
+										<div id="typing" class="type-writer"></div>
+									</div>
+									<!-- ==============================
+										자동완성 활성 상태 클래스 : .autocomplete-box + .is-active
+									============================== -->
+									<div class="autocomplete-box scroll is-active">
+										<!-- 
+										<div class="autocomplete-nodata">
+											<span class="text">최근 검색어가 없습니다.</span>
+										</div>
+										-->
+										<div class="autocomplete-header">
+											<strong class="title">최근 검색어</strong>
+											<button class="btn-del">전체삭제</button>
+										</div>
+										<ul>
+											<li><button><span class="c-1">아반</span>떼 하이브리드</button></li>
+											<li><button><span class="c-1">아반</span>떼 MD</button></li>
+											<li><button><span class="c-1">아반</span>떼 쿠페</button></li>
+											<li><button><span class="c-1">아반</span>떼 XD</button></li>
+											<li><button><span class="c-1">아반</span>떼 하이브리드</button></li>
+											<li><button><span class="c-1">아반</span>떼 MD</button></li>
+											<li><button><span class="c-1">아반</span>떼 쿠페</button></li>
+											<li><button><span class="c-1">아반</span>떼 XD</button></li>
+										</ul>
+									</div>
+								</div>
+								<div class="extend-box">
+									<div class="o-depth">
+										<strong class="title">MAKE</strong>
+										<ul class="scroll">
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-a01"></i>HYUNDAI (323)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-a02"></i>KIA (324)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-a03"></i>SSANGYONG (324)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-b01"></i>BMW</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-b02"></i>GM DAEWOO (323)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-b03"></i>Mercedes Benz</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-b04"></i>Renault Samsung (324)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-a01"></i>HYUNDAI (323)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-a02"></i>KIA (324)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-a03"></i>SSANGYONG (324)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-b01"></i>BMW</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-b02"></i>GM DAEWOO (323)</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-b03"></i>Mercedes Benz</span></a></li>
+											<li><a href="#none"><span class="text-brand"><i class="icon brand code-b04"></i>Renault Samsung (324)</span></a></li>
+										</ul>
+									</div>
+									<div class="o-depth">
+										<strong class="title">Vehicle Type</strong>
+										<ul class="scroll">
+											<li><a href="#none">SEDAN (4,323)</a></li>
+											<li><a href="#none">SUV (324)</a></li>
+											<li><a href="#none">WAGON (323)</a></li>
+											<li><a href="#none">COMPACT (324)</a></li>
+											<li><a href="#none">SPORTY (324)</a></li>
+											<li><a href="#none">TRUCK (324)</a></li>
+											<li><a href="#none">VAN (324)</a></li>
+										</ul>
+									</div>
+									<div class="o-depth">
+										<strong class="title">Fuel Type</strong>
+										<ul class="scroll">
+											<li><a href="#none">GASOLINE (323)</a></li>
+											<li><a href="#none">DIESEL (324)</a></li>
+											<li><a href="#none">LPG (323)</a></li>
+											<li><a href="#none">GASOLINE+LPG (324)</a></li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-recommends">
+						<div class="inner">
+							<div class="title-summit column">
+								<div class="title-box side">
+									<h2>Recommends it</h2>
+									<p>The <strong>hottest product</strong> these days</p>
+								</div>
+								<div class="side-box">
+									<a href="#none" class="btn-more">More</a>
+								</div>
+							</div>
+							<div class="swiper swiperMainRecommends">
+								<ul class="swiper-wrapper">
+									<li class="swiper-slide">
+										<div class="model-info column">
+											<div class="thumb-wrap lg">
+												<!-- 이미지사이즈 289x185 -->
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-612x612-1.png" alt=""></a></span>
+												<button class="btn-wish" role="toggleBtn">15</button>
+											</div>
+											<div class="info-box">
+												<div class="basic-wrap">
+													<strong class="title ellipsis"><a href="#none">2017 Hyundai All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB 2017 Hyundai All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB</a></strong>
+													<div class="info-list">
+														<ul>
+															<li>2015</li>
+															<li>312.432KM</li>
+															<li>1600cc</li>
+															<li>GASOLIN</li>
+														</ul>
+													</div>
+												</div>
+												<div class="price-wrap">
+													<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info column">
+											<div class="thumb-wrap lg">
+												<!-- 이미지사이즈 289x185 -->
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></a></span>
+												<button class="btn-wish" role="toggleBtn">15</button>
+											</div>
+											<div class="info-box">
+												<div class="basic-wrap">
+													<strong class="title ellipsis"><a href="#none">All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB 2017 Hyundai All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB</a></strong>
+													<div class="info-list">
+														<ul>
+															<li>2015</li>
+															<li>312.432KM</li>
+															<li>1600cc</li>
+															<li>GASOLIN</li>
+														</ul>
+													</div>
+												</div>
+												<div class="price-wrap">
+													<span class="price"><span class="unit">USD</span><strong>112,400</strong></span>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info column">
+											<div class="thumb-wrap lg">
+												<!-- 이미지사이즈 289x185 -->
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-2.png" alt=""></a></span>
+												<button class="btn-wish" role="toggleBtn">15</button>
+											</div>
+											<div class="info-box">
+												<div class="basic-wrap">
+													<strong class="title ellipsis"><a href="#none">Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB 2017 Hyundai All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB</a></strong>
+													<div class="info-list">
+														<ul>
+															<li>2015</li>
+															<li>312.432KM</li>
+															<li>1600cc</li>
+															<li>GASOLIN</li>
+														</ul>
+													</div>
+												</div>
+												<div class="price-wrap">
+													<span class="price"><span class="unit">USD</span><strong>312,600</strong></span>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info column">
+											<div class="thumb-wrap lg">
+												<!-- 이미지사이즈 289x185 -->
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-3.png" alt=""></a></span>
+												<button class="btn-wish" role="toggleBtn">15</button>
+											</div>
+											<div class="info-box">
+												<div class="basic-wrap">
+													<strong class="title ellipsis"><a href="#none">BEST CONDION, AUTO HOLD, EPB 2017 Hyundai All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB</a></strong>
+													<div class="info-list">
+														<ul>
+															<li>2015</li>
+															<li>312.432KM</li>
+															<li>1600cc</li>
+															<li>GASOLIN</li>
+														</ul>
+													</div>
+												</div>
+												<div class="price-wrap">
+													<span class="price"><span class="unit">USD</span><strong>22,700</strong></span>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info column">
+											<div class="thumb-wrap lg">
+												<!-- 이미지사이즈 289x185 -->
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-4.png" alt=""></a></span>
+												<button class="btn-wish" role="toggleBtn">15</button>
+											</div>
+											<div class="info-box">
+												<div class="basic-wrap">
+													<strong class="title ellipsis"><a href="#none">AUTO HOLD, EPB 2017 Hyundai All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB</a></strong>
+													<div class="info-list">
+														<ul>
+															<li>2015</li>
+															<li>312.432KM</li>
+															<li>1600cc</li>
+															<li>GASOLIN</li>
+														</ul>
+													</div>
+												</div>
+												<div class="price-wrap">
+													<span class="price"><span class="unit">USD</span><strong>2,100</strong></span>
+												</div>
+											</div>
+										</div>
+									</li>
+								</ul>
+								<div class="swiper-button-prev"></div>
+								<div class="swiper-button-next"></div>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-trend">
+						<div class="inner">
+							<div class="title-summit column">
+								<div class="title-box side">
+									<h2>Hot! Trend</h2>
+									<p>Recommended products by <strong>Keyword</strong></p>
+								</div>
+								<div class="side-box">
+									<a href="#none" class="btn-more">More</a>
+								</div>
+							</div>
+							<div class="tab-wrap">
+								<div class="tab-menu-wrap hash" component="tabMenu">
+									<ul>
+										<li><button type="button" class="is-active">#HYUNDAI</button></li>
+										<li><button type="button">#SUV</button></li>
+										<li><button type="button">#Disel</button></li>
+										<li><button type="button">#Sonata</button></li>
+										<li><button type="button">#Kia</button></li>
+										<li><button type="button">#BMW</button></li>
+										<li><button type="button">#LPG</button></li>
+										<li><button type="button">#SUV</button></li>
+										<li><button type="button">#SUV</button></li>
+									</ul>
+								</div>
+								<div class="tab-container-wrap">
+									<div class="tab-container is-active">
+										<div class="swiper-box">
+											<div class="swiper swiperMainTrend">
+												<ul class="swiper-wrapper">
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-612x612-1.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">2017 Hyundai All New Avante MODERN SPECIAL BEST CONDION</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">All New Avante MODERN SPECIAL</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-2.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">2017 Hyundai All New Avante</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-3.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB 2017</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-4.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">2017 Hyundai All New Avante</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">2017 Hyundai All New Avante</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+												</ul>
+												<div class="swiper-button-prev"></div>
+												<div class="swiper-button-next"></div>
+											</div>
+										</div>
+									</div>
+									<div class="tab-container">
+										<div class="swiper-box">
+											<div class="swiper swiperMainTrend">
+												<ul class="swiper-wrapper">
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">2017 Hyundai All New Avante</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-2.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">All New Avante MODERN SPECIAL BEST CONDION</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-3.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">Hyundai All New Avante MODERN SPECIAL</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-4.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">All New Avante</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">MODERN SPECIAL BEST CONDION, AUTO HOLD</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+													<li class="swiper-slide">
+														<div class="model-info">
+															<div class="thumb-wrap lg">
+																<!-- 이미지사이즈 289x185 -->
+																<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-2.png" alt=""></a></span>
+																<button class="btn-wish" role="toggleBtn">15</button>
+															</div>
+															<div class="info-box">
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">EPB 2017 Hyundai All New Avante</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+																<div class="price-wrap">
+																	<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+																</div>
+															</div>
+														</div>
+													</li>
+												</ul>
+												<div class="swiper-button-prev"></div>
+												<div class="swiper-button-next"></div>
+											</div>
+										</div>
+									</div>
+									<div class="tab-container">
+										탭 컨텐츠 3
+									</div>
+									<div class="tab-container">
+										탭 컨텐츠 4
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-auction">
+						<div class="inner">
+							<div class="title-summit">
+								<div class="title-box">
+									<h2>Live Global Auctions</h2>
+								</div>
+								<div class="side-box">
+									<a href="#none" class="btn-more">More</a>
+								</div>
+							</div>
+							<div class="bubble-box">
+								<p>놓치면 후회! 경매까지 남은시간</p>
+							</div>
+							<div class="count-time">
+								<!-- <span class="num days"></span> -->
+								<div class="item">
+									<span class="num hours"></span>
+									<span class="unit">Hour</span>
+								</div>
+								<div class="item">
+									<span class="num minutes"></span>
+									<span class="unit">Minute</span>
+								</div>
+								<div class="item">
+									<span class="num seconds"></span>
+									<span class="unit">Second</span>
+								</div>
+							</div>
+							<div class="swiper swiperMainAuction">
+								<ul class="swiper-wrapper">
+									<li class="swiper-slide">
+										<div class="model-info">
+											<div class="info-box">
+												<div class="info-column">
+													<div class="basic-wrap">
+														<strong class="title"><a href="#none">2017 Hyundai All New Avante</a></strong>
+														<div class="info-list">
+															<ul>
+																<li>2015</li>
+																<li>312.432KM</li>
+																<li>1600cc</li>
+																<li>GASOLIN</li>
+															</ul>
+														</div>
+													</div>
+													<div class="price-wrap">
+														<span class="price"><span class="unit">USD</span><strong data-count="245600">0</strong></span>
+													</div>
+													<div class="bid-box">
+														<span class="text">Current Bid</span>
+														<span class="item">Place a Bid</span>
+													</div>
+												</div>
+											</div>
+											<div class="thumb-wrap">
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-612x612-1.png" alt=""></a></span>
+												<span class="badge-bid"><em>12 bids total</em></span>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info">
+											<div class="info-box">
+												<div class="info-column">
+													<div class="basic-wrap">
+														<strong class="title"><a href="#none">Hyundai All New Avante</a></strong>
+														<div class="info-list">
+															<ul>
+																<li>2015</li>
+																<li>312.432KM</li>
+																<li>1600cc</li>
+																<li>GASOLIN</li>
+															</ul>
+														</div>
+													</div>
+													<div class="price-wrap">
+														<span class="price"><span class="unit">USD</span><strong data-count="1245600">0</strong></span>
+													</div>
+													<div class="bid-box">
+														<span class="text">Current Bid</span>
+														<span class="item">Place a Bid</span>
+													</div>
+												</div>
+											</div>
+											<div class="thumb-wrap">
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></a></span>
+												<span class="badge-bid"><em>12 bids total</em></span>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info">
+											<div class="info-box">
+												<div class="info-column">
+													<div class="basic-wrap">
+														<strong class="title"><a href="#none">All New Avante</a></strong>
+														<div class="info-list">
+															<ul>
+																<li>2015</li>
+																<li>312.432KM</li>
+																<li>1600cc</li>
+																<li>GASOLIN</li>
+															</ul>
+														</div>
+													</div>
+													<div class="price-wrap">
+														<span class="price"><span class="unit">USD</span><strong data-count="9600">0</strong></span>
+													</div>
+													<div class="bid-box">
+														<span class="text">Current Bid</span>
+														<span class="item">Place a Bid</span>
+													</div>
+												</div>
+											</div>
+											<div class="thumb-wrap">
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-2.png" alt=""></a></span>
+												<span class="badge-bid"><em>12 bids total</em></span>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info">
+											<div class="info-box">
+												<div class="info-column">
+													<div class="basic-wrap">
+														<strong class="title"><a href="#none">All New Avante 2017 Hyundai</a></strong>
+														<div class="info-list">
+															<ul>
+																<li>2015</li>
+																<li>312.432KM</li>
+																<li>1600cc</li>
+																<li>GASOLIN</li>
+															</ul>
+														</div>
+													</div>
+													<div class="price-wrap">
+														<span class="price"><span class="unit">USD</span><strong data-count="2400">0</strong></span>
+													</div>
+													<div class="bid-box">
+														<span class="text">Current Bid</span>
+														<span class="item">Place a Bid</span>
+													</div>
+												</div>
+											</div>
+											<div class="thumb-wrap">
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-3.png" alt=""></a></span>
+												<span class="badge-bid"><em>12 bids total</em></span>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info">
+											<div class="info-box">
+												<div class="info-column">
+													<div class="basic-wrap">
+														<strong class="title"><a href="#none">New Avante 2017 Hyundai </a></strong>
+														<div class="info-list">
+															<ul>
+																<li>2015</li>
+																<li>312.432KM</li>
+																<li>1600cc</li>
+																<li>GASOLIN</li>
+															</ul>
+														</div>
+													</div>
+													<div class="price-wrap">
+														<span class="price"><span class="unit">USD</span><strong data-count="35245600">0</strong></span>
+													</div>
+													<div class="bid-box">
+														<span class="text">Current Bid</span>
+														<span class="item">Place a Bid</span>
+													</div>
+												</div>
+											</div>
+											<div class="thumb-wrap">
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-4.png" alt=""></a></span>
+												<span class="badge-bid"><em>12 bids total</em></span>
+											</div>
+										</div>
+									</li>
+									<li class="swiper-slide">
+										<div class="model-info">
+											<div class="info-box">
+												<div class="info-column">
+													<div class="basic-wrap">
+														<strong class="title"><a href="#none">Hyundai All New Avante</a></strong>
+														<div class="info-list">
+															<ul>
+																<li>2015</li>
+																<li>312.432KM</li>
+																<li>1600cc</li>
+																<li>GASOLIN</li>
+															</ul>
+														</div>
+													</div>
+													<div class="price-wrap">
+														<span class="price"><span class="unit">USD</span><strong data-count="145600">0</strong></span>
+													</div>
+													<div class="bid-box">
+														<span class="text">Current Bid</span>
+														<span class="item">Place a Bid</span>
+													</div>
+												</div>
+											</div>
+											<div class="thumb-wrap">
+												<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></a></span>
+												<span class="badge-bid"><em>12 bids total</em></span>
+											</div>
+										</div>
+									</li>
+								</ul>
+								<div class="swiper-button-prev"></div>
+								<div class="swiper-button-next"></div>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-auction is-onair">
+						<div class="inner">
+							<div class="title-summit">
+								<div class="title-box">
+									<h2>Live Global Auctions</h2>
+								</div>
+								<div class="side-box">
+									<a href="#none" class="btn-more">More</a>
+								</div>
+							</div>
+							<div class="onair-wrap">
+								<p>LIVE ON AIR</p>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-auction">
+						<div class="inner">
+							<div class="title-summit">
+								<div class="title-box">
+									<h2>Live Global Auctions</h2>
+								</div>
+								<div class="side-box">
+									<a href="#none" class="btn-more">More</a>
+								</div>
+							</div>
+							<div class="bubble-box">
+								<p>놓치면 후회! 경매까지 남은시간</p>
+							</div>
+							<div class="count-time">
+								<!-- <span class="num days"></span> -->
+								<div class="item">
+									<span class="num hours"></span>
+									<span class="unit">Hour</span>
+								</div>
+								<div class="item">
+									<span class="num minutes"></span>
+									<span class="unit">Minute</span>
+								</div>
+								<div class="item">
+									<span class="num seconds"></span>
+									<span class="unit">Second</span>
+								</div>
+							</div>
+							<div class="ready-wrap">
+								<p>경매 출품차량을 준비중입니다.</p>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-auction">
+						<div class="inner">
+							<div class="title-summit">
+								<div class="title-box">
+									<h2>Live Global Auctions</h2>
+								</div>
+								<div class="side-box">
+									<a href="#none" class="btn-more">More</a>
+								</div>
+							</div>
+							<div class="bubble-box lg">
+								<p>롯데오토글로벌에서 경매로 중고차를 사야 하는 이유!</p>
+							</div>
+							<div class="intro-wrap">
+								<ol>
+									<li class="num-1">차량의 성능점검 및 주행거리 정보들을 <br>제공하고 있어 타사이트와 다르게 <br>신뢰할 수 있다는 점!</li>
+									<li class="num-2">전세계 바이어들이 실시간으로 가격을 <br>응찰하여 합리적인 가격으로 중고차를 <br>구매할 수 있다는 점!</li>
+								</ol>
+								<p class="text">좋은 차량을 많이 준비하고 있으니 다음 경매일정을 기다려주세요!</p>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-best">
+						<div class="inner">
+							<div class="title-summit">
+								<div class="title-box">
+									<h2>Best selling <strong class="c-2">car model</strong></h2>
+								</div>
+							</div>
+							<div class="o-wrap">
+								<div class="swiper swiperMainBest swiper-best">
+									<ol class="swiper-wrapper">
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-1">1</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">GENESIS</strong>
+															<span class="text">EQ900 3.8 GDi AWD</span>
+														</div>
+														<span class="price">USD 6,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-1.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-2">2</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">CASPER</strong>
+															<span class="text">MODERN SMART GASOLINE 1.0</span>
+														</div>
+														<span class="price">USD 1,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-2.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-3">3</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">SORENTO</strong>
+															<span class="text">PRESTIGE R2.2 E-VGT 2WD</span>
+														</div>
+														<span class="price">USD 2,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-3.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-4">4</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">GENESIS</strong>
+															<span class="text">G90 3.8 GDi AWD</span>
+														</div>
+														<span class="price">USD 6,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-1.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-5">5</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">CASPER</strong>
+															<span class="text">MODERN SMART GASOLINE 1.0</span>
+														</div>
+														<span class="price">USD 1,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-2.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+									</ol>
+								</div>
+								<div class="swiper swiperMainBestThumb swiper-best-thumb">
+									<ol class="swiper-wrapper">
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-1">1</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">GENESIS</strong>
+															<span class="text">EQ900 3.8 GDi AWD</span>
+														</div>
+														<span class="price">USD 6,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-1.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-2">2</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">CASPER</strong>
+															<span class="text">MODERN SMART GASOLINE 1.0</span>
+														</div>
+														<span class="price">USD 1,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-2.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-3">3</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">SORENTO</strong>
+															<span class="text">PRESTIGE R2.2 E-VGT 2WD</span>
+														</div>
+														<span class="price">USD 2,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-3.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-4">4</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">GENESIS</strong>
+															<span class="text">G90 3.8 GDi AWD</span>
+														</div>
+														<span class="price">USD 6,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-1.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+										<li class="swiper-slide">
+											<a href="#none">
+												<div class="info-box">
+													<strong class="number rank-5">5</strong>
+													<div class="info">
+														<div class="title-box">
+															<strong class="title">CASPER</strong>
+															<span class="text">MODERN SMART GASOLINE 1.0</span>
+														</div>
+														<span class="price">USD 1,600 ~</span>
+													</div>
+												</div>
+												<div class="thumb-box">
+													<span class="thumb"><img src="../../assets/images/@temp/car-best-2.png" alt=""></span>
+												</div>
+											</a>
+										</li>
+									</ol>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-guide">
+						<div class="inner">
+							<div class="title-summit column">
+								<div class="title-box">
+									<h2>Global Guide</h2>
+								</div>
+							</div>
+							<div class="o-wrap">
+								<ul>
+									<li class="cate-1">
+										<div class="box">
+											<strong class="title">Start bidding<br>in Lotte Auto Global</strong>
+											<span class="text">We offer reliable vehicles at the<br>most reasonable prices</span>
+										</div>
+										<a href="#none"><span>Auction Guide</span></a>
+									</li>
+									<li class="cate-2">
+										<div class="box">
+											<strong class="title">Import your<br>Dream Vehicle</strong>
+											<span class="text">Guide for those who do it first time</span>
+										</div>
+										<a href="#none"><span>Import Guide</span></a>
+									</li>
+									<li class="cate-3">
+										<div class="box">
+											<strong class="title">Best Way<br>to sell Car</strong>
+											<span class="text">Find out how much car is<br>your worth</span>
+										</div>
+										<a href="#none"><span>Seller’s Guide</span></a>
+									</li>
+									<li class="cate-4">
+										<div class="box">
+											<strong class="title">How to Buy<br>A Used Car</strong>
+											<span class="text">So easy & convenient</span>
+										</div>
+										<a href="#none"><span>Buyer’s Guide</span></a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-special">
+						<div class="inner">
+							<div class="title-summit column">
+								<div class="title-box side">
+									<h2>Lotte special exhibition</h2>
+									<p><strong>Prepared it</strong> for you</p>
+								</div>
+								<div class="side-box">
+									<a href="#none" class="btn-more">More</a>
+								</div>
+							</div>
+							<div class="tab-wrap">
+								<div class="tab-menu-wrap main" component="tabMenu">
+									<ul>
+										<li><button type="button" class="is-active">HOT SALE</button></li>
+										<li><button type="button">LOTTE GUARENTEED</button></li>
+										<li><button type="button">ECO-FRIENDLY CAR</button></li>
+									</ul>
+								</div>
+								<div class="tab-container-wrap">
+									<div class="tab-container is-active">
+										<div class="banner-box">
+											<a href="#none"><img src="../../assets/images/@temp/main-banner-1.png" alt=""></a>
+										</div>
+										<div class="o-wrap">
+											<ul>
+												<li>
+													<div class="model-info">
+														<div class="thumb-wrap lg">
+															<!-- 이미지사이즈 289x185 -->
+															<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></a></span>
+															<button class="btn-wish" role="toggleBtn">15</button>
+														</div>
+														<div class="info-box">
+															<div class="info-column">
+																<div class="badge-wrap">
+																	<span class="item cate-1 with-icon gua">Guarantee</span>
+																	<span class="item cate-2">HOT SALE</span>
+																</div>
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">2017 Hyundai All New Avante</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+															</div>
+															<div class="price-wrap">
+																<del>USD 15,377</del>
+																<span class="price"><span class="unit">USD</span><strong>312,377</strong></span>
+															</div>
+														</div>
+													</div>
+												</li>
+												<li>
+													<div class="model-info">
+														<div class="thumb-wrap lg">
+															<!-- 이미지사이즈 289x185 -->
+															<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-2.png" alt=""></a></span>
+															<button class="btn-wish" role="toggleBtn">15</button>
+														</div>
+														<div class="info-box">
+															<div class="info-column">
+																<div class="badge-wrap">
+																	<span class="item cate-2">HOT SALE</span>
+																</div>
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+															</div>
+															<div class="price-wrap">
+																<del>USD 15,377</del>
+																<span class="price"><span class="unit">USD</span><strong>1,377</strong></span>
+															</div>
+														</div>
+													</div>
+												</li>
+												<li>
+													<div class="model-info">
+														<div class="thumb-wrap lg">
+															<!-- 이미지사이즈 289x185 -->
+															<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-3.png" alt=""></a></span>
+															<button class="btn-wish" role="toggleBtn">15</button>
+														</div>
+														<div class="info-box">
+															<div class="info-column">
+																<div class="badge-wrap">
+																	<span class="item cate-2">HOT SALE</span>
+																</div>
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">EPB 2017 Hyundai All New Avante MODERN SPECIAL BEST CONDION, AUTO HOLD, EPB</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+															</div>
+															<div class="price-wrap">
+																<del>USD 15,377</del>
+																<span class="price"><span class="unit">USD</span><strong>12,377</strong></span>
+															</div>
+														</div>
+													</div>
+												</li>
+												<li>
+													<div class="model-info">
+														<div class="thumb-wrap lg">
+															<!-- 이미지사이즈 289x185 -->
+															<span class="thumb"><a href="#none"><img src="../../assets/images/@temp/car-291x187-4.png" alt=""></a></span>
+															<button class="btn-wish" role="toggleBtn">15</button>
+														</div>
+														<div class="info-box">
+															<div class="info-column">
+																<div class="badge-wrap">
+																	<span class="item cate-1 with-icon gua">Guarantee</span>
+																	<span class="item cate-2">HOT SALE</span>
+																</div>
+																<div class="basic-wrap">
+																	<strong class="title"><a href="#none">Hyundai All New Avante</a></strong>
+																	<div class="info-list">
+																		<ul>
+																			<li>2015</li>
+																			<li>312.432KM</li>
+																			<li>1600cc</li>
+																			<li>GASOLIN</li>
+																		</ul>
+																	</div>
+																</div>
+															</div>
+															<div class="price-wrap">
+																<del>USD 15,377</del>
+																<span class="price"><span class="unit">USD</span><strong>2,300</strong></span>
+															</div>
+														</div>
+													</div>
+												</li>
+											</ul>
+										</div>
+									</div>
+									<div class="tab-container">
+										2
+									</div>
+									<div class="tab-container">
+										3
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-review">
+						<div class="inner">
+							<div class="title-summit">
+								<div class="title-box">
+									<h2>Customer Review</h2>
+								</div>
+								<div class="side-box">
+									<a href="#none" class="btn-more">More</a>
+								</div>
+							</div>
+							<div class="list-review">
+								<ul>
+									<li>
+										<a href="#none">
+											<div class="thumb-box">
+												<span class="thumb"><img src="../../assets/images/@temp/main-review-1.png" alt=""></span>
+											</div>
+											<div class="info-box">
+												<strong class="title">Well received Thanks</strong>
+												<div class="text-box">
+													<i class="thumb"><img src="../../assets/images/country/country-001.png" alt=""></i><span class="text">Norway</span>
+												</div>
+											</div>
+										</a>
+									</li>
+									<li>
+										<a href="#none">
+											<div class="thumb-box">
+												<span class="thumb"><img src="../../assets/images/@temp/main-review-2.png" alt=""></span>
+											</div>
+											<div class="info-box">
+												<strong class="title">Well received Thanks</strong>
+												<div class="text-box">
+													<i class="thumb"><img src="../../assets/images/country/country-002.png" alt=""></i><span class="text">Norway</span>
+												</div>
+											</div>
+										</a>
+									</li>
+									<li>
+										<a href="#none">
+											<div class="thumb-box">
+												<span class="thumb"><img src="../../assets/images/@temp/main-review-3.png" alt=""></span>
+											</div>
+											<div class="info-box">
+												<strong class="title">Well received Thanks</strong>
+												<div class="text-box">
+													<i class="thumb"><img src="../../assets/images/country/country-003.png" alt=""></i><span class="text">Norway</span>
+												</div>
+											</div>
+										</a>
+									</li>
+									<li>
+										<a href="#none">
+											<div class="thumb-box">
+												<span class="thumb"><img src="../../assets/images/@temp/main-review-4.png" alt=""></span>
+											</div>
+											<div class="info-box">
+												<strong class="title">Well received Thanks</strong>
+												<div class="text-box">
+													<i class="thumb"><img src="../../assets/images/country/country-001.png" alt=""></i><span class="text">Norway</span>
+												</div>
+											</div>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</section>
+
+					<section class="o-section section-customer">
+						<div class="inner">
+							<div class="notice-wrap">
+								<div class="title-summit column">
+									<div class="title-box">
+										<h2>Notice</h2>
+									</div>
+									<div class="side-box">
+										<a href="#none" class="btn-more">More</a>
+									</div>
+								</div>
+								<div class="list-latest">
+									<ul>
+										<li><a href="#none">Guide to realization of actual costs for sellers due to increase</a></li>
+										<li><a href="#none">Opened vehicle insurance history inquiry service</a></li>
+										<li><a href="#none">Notice of connection failure due to server operation</a></li>
+										<li><a href="#none">Opened easy registration service for sale</a></li>
+										<li><a href="#none">Prime member-only service opened</a></li>
+									</ul>
+								</div>
+							</div>
+							<div class="customer-wrap">
+								<div class="title-summit column">
+									<div class="title-box">
+										<h2>Customer Center</h2>
+									</div>
+								</div>
+								<div class="o-wrap">
+									<div class="tel-box">
+										<strong>1588-1119</strong>
+									</div>
+									<div class="state-box">
+										<strong class="is-active">on duty</strong>
+									</div>
+									<div class="info-box">
+										<dl>
+											<dt>Consultation time</dt>
+											<dd>Weekday 09:00~17:30</dd>
+											<dd>Lunch hour 12:00 ~ 13:00</dd>
+										</dl>
+										<div class="btn-box">
+											<button type="button" class="btn">1:1 Customer Center</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<div class="inner">
+				<div class="fnb-wrap">
+					<div class="fnb">
+						<ul>
+							<li><a href="#none">About Us</a></li>
+							<li><a href="#none"><strong class="c-2">Privacy policy</strong></a></li>
+							<li><a href="#none">Terms of service</a></li>
+							<li><a href="#none">Service center</a></li>
+							<li><a href="#none">Site map</a></li>
+							<li><a href="#none"><strong>Brand introduction</strong></a></li>
+						</ul>
+					</div>
+					<div class="family-site">
+						<select>
+							<option>LOTTE Family</option>
+						</select>
+					</div>
+				</div>
+				<div class="address-wrap">
+					<div class="logo">
+						<span>LOTTE auto Global</span>
+					</div>
+					<address>
+						<strong class="title">Lotte Rental Co., Ltd.</strong>
+						<div class="row">
+							<span>CEO Kim Hyun-soo</span>
+							<span>8th floor, Shinwon Vision Tower, 88, Jeonpa-ro, Dongan-gu, Anyang-si, Gyeonggi-do</span>
+							<span>Seoul Headquarters : 6th to 9th floor, KT Tower, 422 Teheran-ro, Gangnam-gu, Seoul</span>
+						</div>
+						<div class="row">
+							<span>Company Registration Number : 214-87-79183</span>
+							<span>Mail-order business report number : No. 2010-Gyeonggi Anyang-No.420</span>
+							<span>Chief Privacy Officer Choi Ji-young</span>
+						</div>
+						<div class="row">
+							<span><strong>Seller inquiry : 000-0000-0000</strong></span>
+							<span><strong>Buyer inquiry : 000-000-0000</strong></span>
+						</div>
+						<div class="copyright">
+							<span>Copyrightⓒ LOTTE rental co.ltd. All Rights Reserved.</span>
+						</div>
+					</address>
+					<div class="social">
+						<dl>
+							<div class="row">
+								<dt>Social Media</dt>
+							</div>
+							<div class="row">
+								<dd><a href="#none" class="btn-sns facebook btn-only-icon">Facebook</a></dd>
+								<dd><a href="#none" class="btn-sns instagram btn-only-icon">Instagram</a></dd>
+								<dd><a href="#none" class="btn-sns youtube btn-only-icon">YouTube</a></dd>
+							</div>
+						</dl>
+						<ul>
+							<li><a href="#none" class="btn-app android">Android App Download</a></li>
+							<li><a href="#none" class="btn-app ios">IOS App Download</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</div>
+</body>
+</html>

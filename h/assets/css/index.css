@@ -1,0 +1,52 @@
+@charset "utf-8"; 
+
+/*==================================================
+	퍼블리싱 페이지 가이드 전용
+==================================================*/
+
+* {margin: 0; padding: 0;}
+html {font-size: 62.5%;}
+body {word-break: break-all; font-size: 1.4rem; color: #111; font-family: '맑은 고딕'; line-height: 1.2; letter-spacing: -.05rem;}
+ul,ol,li {list-style: none;}
+table {border-collapse: separate; border-spacing: 0; border: 0; table-layout: fixed;}
+a {color: #555; text-decoration: none;}
+a:hover {color: #DA291C;;}
+
+#wrap { position: relative; margin: 0 auto; padding-top: 60px;}
+#header {display: flex; align-items: center; position: fixed; z-index: 1; left: 0; right: 0; top: 0; padding: 10px; border-bottom: 1px solid #DDD; background: #FFF;}
+#header .logo {width: 281px; height: 18px; margin: 5px 0 0 0; text-indent: -9999em; background: url('../images/common/logo.png') no-repeat center bottom;}
+#header .desc-box {margin: 0 0 0 auto;; padding: 0 0 0 0; text-align: right;}
+#header .desc-box strong {color: #000;}
+
+/* 상단 anchor 메뉴 */
+.sub-menu {padding: 0 0 0 20px;}
+.sub-menu ul {display: flex; flex-wrap: wrap; align-items: center;}
+.sub-menu ul > li {margin-right: 4px;}
+.sub-menu ul > li + li {border-left: 1px solid #CCC;}
+.sub-menu ul > li > a {display: block; padding: 2px 8px;}
+
+#container {position: relative; padding: 0 10px;}
+
+.tbl-path-wrap {position: relative;}
+.tbl-path-wrap table {width: 100%; margin-bottom: 40px; border-top: 2px solid #ebebeb; border-bottom: 1px solid #ebebeb; border-right: 1px solid #ebebeb;}
+.tbl-path-wrap table th,
+.tbl-path-wrap table td {border-top: 1px solid #ebebeb; border-left: 1px solid #ebebeb; vertical-align: middle;}
+.tbl-path-wrap table thead th {padding: 10px 0; background-color: #EEE;}
+.tbl-path-wrap table thead th span {display: block;}
+.tbl-path-wrap table td {padding: 7px;}
+.tbl-path-wrap table tr.line td {border-top: 1px solid #666;}
+.tbl-path-wrap table tr:hover td {background: #f0f0f0;}
+
+.tbl-path-wrap td.kind {color: #999; text-align: center;}
+.tbl-path-wrap td.file {font-size: 1.2rem; color: #000;}
+.tbl-path-wrap td.state {color: #333; text-align: center;}
+.tbl-path-wrap td.date {color: #999; text-align: center;}
+.tbl-path-wrap td.worker {text-align: center;}
+.tbl-path-wrap td.note {}
+
+/* 삭제, 작업필요X */
+.tbl-path-wrap tr.del td:not(:first-child),
+.tbl-path-wrap tr.del td a {color: #CCC; text-decoration: line-through; pointer-events: none;}
+.tbl-path-wrap tr.del td.state,
+.tbl-path-wrap tr.del td.note {text-decoration: none;}
+.tbl-path-wrap tr.del td.state::before {content: 'X';}

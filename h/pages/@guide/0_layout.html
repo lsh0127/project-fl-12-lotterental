@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko"><!--// 아랍어일 경우:dir="rtl" lang="ar" -->
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width" />
+	<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+	<meta name="format-detection" content="telephone=no" />
+	<meta name="author" content="LOTTE auto Global" />
+	<meta name="description" content="롯데오토옥션글로벌, 중고차, 옥션" />
+	<meta name="keywords" content="롯데오토옥션글로벌, 중고차, 옥션" />
+	<title>롯데오토옥션글로벌</title>
+
+	<!-- css -->
+	<link rel="stylesheet" href="../../assets/css/swiper-bundle.min.css" />
+	<link rel="stylesheet" href="../../assets/css/common.css" />
+	<link rel="stylesheet" href="../../assets/css/module.css" />
+	<link rel="stylesheet" href="../../../guide/css/common.css" />
+
+	<script src="../../assets/libs/jquery-2.1.3.min.js"></script>
+	<script src="../../assets/libs/jquery-ui.min.js"></script>
+	<script src="../../assets/libs/swiper-bundle.min.js"></script>
+	<script src="../../assets/js/utils.js"></script>
+	<script src="../../assets/js/ui_common.js"></script>
+	
+	
+	<!-- 파비콘
+	<link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
+	<link rel="apple-touch-icon-precomposed" href="../assets/favicon/favicon_72.png" />
+	<link rel="apple-touch-icon-precomposed" sizes="96x96" href="../assets/favicon/favicon_96.png" />
+	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="../assets/favicon/favicon_144.png" />
+	<link rel="apple-touch-icon-precomposed" sizes="192x192" href="../assets/favicon/favicon_192.png" />
+	// -->
+</head>
+<body>
+<!-- 스킵 메뉴 -->
+<div id="skip">
+	<a rel="bookmark" href="#container"><span>메인 컨텐츠 바로가기</span></a>
+	<a rel="bookmark" href="#header"><span>해더 바로가기</span></a>
+	<a rel="bookmark" href="#footer"><span>푸터 바로가기</span></a>
+</div>
+<!-- //스킵 메뉴 -->
+<div class="wrap ui-sub"><!--// 유형 구분:ui-main, ui-sub(서브 기본 유형), ui-detail(상세), ui-mypage(마이페이지 유형), ui-login(로그인 유형) -->
+	<!-- include header -->
+	<div id="header" class="ui-header"><!--// 스와이퍼 배경이 어두울 경우 class:white-text,상단일 경우 class:isontop(스크립트 처리되있음) -->
+		<header class="header-top">
+			<div class="personal-wrap">
+				<div class="inner">
+					<h1 class="left logo">
+						<a href="/">
+							<img src="../../assets/images/common/logo.png" alt="LOTTE auto Global" />
+						</a>
+					</h1>
+					<div class="right">
+						<div class="etcService">
+							<ul class="menu">
+							<li><a href="#none">Company</a></li>
+							<li><a href="#none">Brand introduction</a></li>
+							<li><a href="#none">Agent Partner</a></li>
+							</ul>
+							<!-- 언어선택 -->
+							<div class="lang toggle-box">
+								<button type="button" class="btn btn-toggle btn-lang"><i class="icon icon-global">global</i>English</button>
+								<div class="ly-toggle toggle-container">
+									<ul class="list">
+									<li><button type="button" class="btn btn-xsmall btn-lang-ko">Korean</button></li>
+									<li><button type="button" class="btn btn-xsmall btn-lang-en">English</button></li>
+									<li><button type="button" class="btn btn-xsmall btn-lang-sp">Spanish</button></li>
+									<li><button type="button" class="btn btn-xsmall btn-lang-ar">Arabic</button></li>
+									</ul>
+								</div>
+							</div>
+							<!--// 언어선택 -->
+							<!-- 표준시간 -->
+							<div class="standardTime">
+								Many 20,10:22(KST)
+							</div>
+							<!--// 표준시간 -->
+						</div>
+						<div class="utils">
+							<ul class="menu">
+							<li>
+								<button type="button" class="btn-icon btn-xsmall btn-signUp">
+									<i class="icon icon-signUp"></i>Sign Up
+								</button>
+							</li>
+							<!-- 로그인 전 -->
+							<li>
+								<button type="button" class="btn btn-xsmall btn-icon btn-login">
+									<i class="icon icon-login"></i>Log In
+								</button>
+							</li>
+							<!-- 로그인 후
+							<li>
+								<button type="button" class="btn btn-xsmall btn-icon btn-logout">
+									<i class="icon icon-logout"></i>LogOut
+								</button>
+							</li>
+							//-->
+							<li>
+								<button type="button" class="icon-only btn-cart on">
+									<i class="icon icon-cart">장바구니</i>
+									<i class="cmp-badge badge-num">999</i>
+								</button>
+							</li>
+							<li>
+								<button type="button" class="icon-only btn-alarm on">
+									<i class="icon icon-alarm">알림</i>
+									<i class="cmp-badge badge-num">99</i>
+								</button>
+							</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="gnb-wrap">
+				<div class="inner">
+					<nav class="gnb">
+						<div class="gnb-depth1">
+							<ul class="menu">
+							<li class="on"><a href="#none">Buy</a></li>
+							<li><a href="#none">Sell</a></li>
+							<li><a href="#none">Auction</a></li>
+							<li><a href="#none" class="tag-hot">#Today’s Sale</a></li>
+							<li><a href="#none">Notice</a></li>
+							</ul>
+						</div>
+						<div class="gnb-depth2">
+							<ul class="menu-depth2">
+							<li>
+								<h2 class="ir-su">Buy</h2>
+								<ul class="menu">
+								<li>
+									<a href="#none">All Cars</a>
+								</li>
+								<li>
+									<a href="#none">Buyer's Review</a>
+								</li>
+								<li>
+									<a href="#none">Lotte Guarnteed</a>
+								</li>
+								<li>
+									<a href="#none">Live Lotte</a>
+								</li>
+								<li>
+									<a href="#none">Theme Special</a>
+								</li>
+								</ul>
+							</li>
+							<li>
+								<h2 class="ir-su">Sell</h2>
+								<ul class="menu">
+								<li>
+									<a href="#none">Sell export</a>
+								</li>
+								<li>
+									<a href="#none">Seller Guide</a>
+								</li>
+								</ul>
+							</li>
+							<li>
+								<h2 class="ir-su">Auction</h2>
+								<ul class="menu">
+								<li>
+									<a href="#none">Live Auction</a>
+								</li>
+								<li>
+									<a href="#none">Seller Guide</a>
+								</li>
+								</ul>
+							</li>
+							<li>
+								<h2 class="ir-su">#Today’s Sale</h2>
+								&nbsp;
+							</li>
+							<li>
+								<h2 class="ir-su">Notice</h2>
+								<ul class="menu">
+								<li>
+									<a href="#none">1:1 Q&A</a>
+								</li>
+								<li>
+									<a href="#none">Notice</a>
+								</li>
+								<li>
+									<a href="#none">FAQ</a>
+								</li>
+								<li>
+									<a href="#none">Manual</a>
+								</li>
+								<li>
+									<a href="#none">Event</a>
+								</li>
+								</ul>
+							</li>
+							</ul>
+						</div>
+					</nav>
+				</div>
+			</div>
+		</header>
+	</div>
+	<!--// include header -->
+	<div id="container" class="container"><!--// 페이지별 class구분:content-페이지명 -->
+		<section class="contents">
+			<!-- [공통] location 영역 -->
+			<div class="breadcrumb-wrap">
+				<ol class="breadcrumb">
+				<li>Home</li>
+				<li><button type="button" class="btn btn-toggle">Registration for sale</button></li>
+				<li><button type="button" class="btn btn-toggle">Sedan</button></li>
+				</ol>
+			</div>
+			<!--// [공통] location 영역 -->
+			<div style="height: 900px; background: #EEE;"></div>
+		</section>
+	</div>
+	<!-- include footer -->
+	<div id="footer" class="ui-footer">
+		<div class="etc-group">
+			<div class="inner">
+				<div class="etc-menu">
+					<ul class="menu">
+					<li><a href="#none">LOTTE Rent a Car</a></li>
+					<li><a href="#none">Green car</a></li>
+					<li><a href="#none">Auto auction market</a></li>
+					<li><a href="#none">Auto lease</a></li>
+					<li><a href="#none">LOTTE Rent a car membership</a></li>
+					</ul>
+				</div>
+				<div class="family-site">
+					Family Site
+				</div>
+			</div>
+		</div>
+		<footer class="footer">
+			<div class="inner">
+				<div class="service-menu">
+					<div class="left">
+						<ul class="menu">
+						<li><a href="#none">Privacy policy</a></li>
+						<li><a href="#none">Brand introduction</a></li>
+						<li><a href="#none">CONTACT US</a></li>
+						<li><a href="#none">Terms of service</a></li>
+						<li><a href="#none">Site map</a></li>
+						</ul>
+					</div>
+					<div class="right sns-group">
+						<dl class="item-sns">
+						<dt>Social Media</dt>
+						<dd>
+							<ul class="list">
+							<li><button type="button" class="btn-icon btn-facebook"><i class="icon icon-facebook">Facebook</i></button></li>
+							<li><button type="button" class="btn-icon btn-instagram"><i class="icon icon-instagram">Instagram</i></button></li>
+							<li><button type="button" class="btn-icon btn-youtube"><i class="icon icon-youtube">YouTube</i></button></li>
+							</ul>
+						</dd>
+						</dl>
+					</div>
+				</div>
+				<div class="logo-group">
+					<h1 class="logo"><img src="../../assets/images/common/logo.png" alt="LOTTE auto Global" /></h1>
+					<h1 class="logo"><img src="../../assets/images/common/logo-auction.png" alt="LOTTE auto auction Global" /></h1>
+				</div>
+				<div class="company-info">
+					<ul class="list">
+					<li>Lotte Rental Co., Ltd.</li>
+					<li>CEO Kim Hyun-soo</li>
+					<li>Company Registration Number 214-87-79183</li>
+					<li>Mail-order business report number : 제2010-경기안양-420호</li>
+					</ul>
+					<p class="check-business"><a href="#none">Check business information</a></p>
+				</div>
+				<div class="company-address">
+					<ul class="list">
+					<li>63 Saeteo 1-gil, Wongok-myeon, Anseong-si, Gyeonggi-do (12, Nagacheon-ri)</li>
+					<li>Seoul Headquarters : 6th to 9th floor, KT Tower, 422 Teheran-ro, Gangnam-gu, Seoul</li>
+					</ul>
+				</div>
+				<p class="copyright">
+					Copyright ⓒ LOTTE rental co.ltd. All Rights Reserved.
+				</p>
+				
+			</div>
+		</footer>
+	</div>
+	<!--// include footer -->
+</div>
+
+</body>
+</html>

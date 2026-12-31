@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<title>롯데오토옥션글로벌</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<meta name="author" content="LOTTE auto Global">
+	<meta name="description" content="롯데오토옥션글로벌, 중고차, 옥션">
+	<meta name="keywords" content="롯데오토옥션글로벌, 중고차, 옥션">
+	<link rel="stylesheet" href="../../assets/css/import.css">
+	<script src="../../assets/libs/jquery-2.1.3.min.js"></script>
+	<script src="../../assets/libs/jquery-ui.min.js"></script>
+	<script src="../../assets/libs/swiper-bundle.min.js"></script>
+	<script src="../../assets/js/ui_common.js"></script>
+</head>
+<body>
+
+	<div class="wrap">
+		<div class="container pg-guide-wrap">
+			<div class="contents">
+				<div class="inner">
+					<div class="o-section">
+						<h1 class="o-title">Form 가이드</h1>
+					</div>
+
+					<div class="o-section">
+						<h2 class="o-title">button</h2>
+						<div class="o-article">
+							<h3 class="o-title">base (height: 36px)</h3>
+							<div class="o-item">
+								<button type="button" class="btn2 btn2-primary">primary</button>
+								<button type="button" class="btn2 btn2-secondary">secondary</button>
+								<button type="button" class="btn2 btn2-tertiary">tertiary</button>
+								<button type="button" class="btn2 btn2-cancle">cancle</button>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">base + lg (height: 48px)</h3>
+							<div class="o-item">
+								<button type="button" class="btn2 btn2-primary lg">primary</button>
+								<button type="button" class="btn2 btn2-secondary lg">secondary</button>
+								<button type="button" class="btn2 btn2-tertiary lg">tertiary</button>
+								<button type="button" class="btn2 btn2-cancle lg">cancle</button>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">base disabled</h3>
+							<div class="o-item">
+								<button type="button" class="btn2 btn2-primary" disabled>primary</button>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">btn-side</h3>
+							<div class="o-item">
+								<button type="button" class="btn-side">btn-side</button>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">기타</h3>
+							<div class="o-item">
+								<button type="button" class="btn-text btn-line">나중에 하기</button>
+								<a href="#none" class="btn-more">More</a>
+								<button type="button" class="btn-reset">Reset</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="o-section">
+						<h2 class="o-title">입력</h2>
+						<div class="o-article">
+							<h3 class="o-title">input</h3>
+							<div class="o-item">
+								<input type="text" placeholder="압력">
+								<input type="text" placeholder="압력" value="disabled" disabled>
+								<input type="text" placeholder="압력" value="readonly" readonly>
+								<input type="text" placeholder="압력" value="readonly=readonly" readonly="readonly">
+							</div>
+							<div class="o-item">
+								<input type="password" placeholder="비밀번호">
+								<input type="password" placeholder="비밀번호" value="disabled" disabled>
+								<input type="password" placeholder="비밀번호" value="readonly" readonly>
+								<input type="password" placeholder="비밀번호" value="readonly=readonly" readonly="readonly">
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">selectbox</h3>
+							<div class="o-item">
+								<select>
+									<option selected hidden>제목</option>
+									<option>option 01</option>
+								</select>
+								<select disabled>
+									<option selected hidden>제목</option>
+									<option>option 01</option>
+								</select>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">datepicker (jquery ui plugin)</h3>
+							<div class="o-item">
+								<div class="item period">
+									<input type="text" class="datepicker" component="datepicker">
+									<span class="unit">~</span>
+									<input type="text" class="datepicker" component="datepicker">
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="o-section">
+						<h2 class="o-title">radio</h2>
+						<div class="o-article">
+							<h3 class="o-title">base</h3>
+							<div class="choice-text-wrap">
+								<label><input type="radio" name="rdoGroupChTxt1" checked><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt1"><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt1"><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt1"><span class="text-value">선택</span></label>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">버튼형태</h3>
+							<div class="choice-btn-wrap check">
+								<ul>
+									<li><label><input type="radio" name="rdoGroupChBtn1" checked><span class="text-value">선택</span></label></li>
+									<li><label><input type="radio" name="rdoGroupChBtn1"><span class="text-value">선택 긴텍스트 긴텍스트 긴텍스트</span></label></li>
+									<li><label><input type="radio" name="rdoGroupChBtn1"><span class="text-value">선택</span></label></li>
+								</ul>
+							</div>
+							<div class="choice-btn-wrap">
+								<ul>
+									<li><label><input type="radio" name="rdoGroupChBtn4" checked><span class="text-value">선택</span></label></li>
+									<li><label><input type="radio" name="rdoGroupChBtn4"><span class="text-value">선택 긴텍스트 긴텍스트 긴텍스트</span></label></li>
+									<li><label><input type="radio" name="rdoGroupChBtn4"><span class="text-value">선택</span></label></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<div class="o-section">
+						<h2 class="o-title">checkbox</h2>
+						<div class="o-article">
+							<h3 class="o-title">base</h3>
+							<div class="choice-text-wrap">
+								<label><input type="checkbox" checked><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택 긴텍스트긴텍스트긴텍스트 긴텍스트긴텍스트긴텍스트 긴텍스트긴텍스트긴텍스트</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">base + square</h3>
+							<div class="choice-text-wrap square">
+								<label><input type="checkbox" checked><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택 긴텍스트긴텍스트긴텍스트 긴텍스트긴텍스트긴텍스트 긴텍스트긴텍스트긴텍스트</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">base label 분리</h3>
+							<div class="choice-text-wrap">
+								<span class="with-btn"><label><input type="checkbox" checked><span class="text-value"></span></label><button type="button">선택<em class="icon icon-required">필수</em></button></span>
+								<span class="with-btn"><label><input type="checkbox"><span class="text-value"></span></label><button type="button">선택 긴텍스트긴텍스트긴텍스트</button></span>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">전체 선택 (script)</h3>
+							<p>참고 클래스 명 : checkAllWrap, checkAllBtn, checkAllTarget</p>
+							<div class="o-item">
+								<div class="checkAllWrap">
+									<div class="choice-text-wrap">
+										<label class="checkAllBtn"><input type="checkbox"><span class="text-value">전체 선택</span></label>
+									</div>
+									<div class="choice-text-wrap checkAllTarget">
+										<label><input type="checkbox"><span class="text-value">선택</span></label>
+										<label><input type="checkbox"><span class="text-value">선택</span></label>
+										<label><input type="checkbox"><span class="text-value">선택</span></label>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="o-section">
+						<h2 class="o-title">radio, checkbox layout</h2>
+						<div class="o-article">
+							<h3 class="o-title">type-column</h3>
+							<div class="choice-text-wrap column">
+								<label><input type="radio" name="rdoGroupChTxt2" checked><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt2"><span class="text-value">선택 긴텍스트긴텍스트긴텍스트</span></label>
+								<label><input type="radio" name="rdoGroupChTxt2"><span class="text-value">선택</span></label>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">버튼형 radio 2단</h3>
+							<div class="choice-btn-wrap l-2 t-ic">
+								<ul>
+									<li><label><input type="radio" name="rdoGroupChBtn1" checked><span class="text-value">선택</span></label></li>
+									<li><label><input type="radio" name="rdoGroupChBtn1"><span class="text-value">선택 긴텍스트 긴텍스트 긴텍스트</span></label></li>
+									<li><label><input type="radio" name="rdoGroupChBtn1"><span class="text-value">선택</span></label></li>
+								</ul>
+							</div>
+						</div>
+						<div class="o-article">
+							<h3 class="o-title">base 5단</h3>
+							<div class="choice-text-wrap l-5">
+								<label><input type="checkbox" checked><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택 긴텍스트긴텍스트긴텍스트</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+								<label><input type="checkbox"><span class="text-value">선택</span></label>
+							</div>
+							<div class="choice-text-wrap l-5">
+								<label><input type="radio" name="rdoGroupChTxt2" checked><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt2"><span class="text-value">선택 긴텍스트긴텍스트긴텍스트</span></label>
+								<label><input type="radio" name="rdoGroupChTxt2"><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt2"><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt2"><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt2"><span class="text-value">선택</span></label>
+								<label><input type="radio" name="rdoGroupChTxt2"><span class="text-value">선택</span></label>
+							</div>
+						</div>
+					</div>
+
+					<div class="o-section">
+						<h2 class="o-title">textarea</h2>
+						<div class="o-article">
+							<div class="textarea-box">
+								<textarea cols="10" rows="8" placeholder="최소 5자이상 / 최대 1,000자 이내"></textarea>
+								<div class="text-count">
+									<strong class="current">0</strong><span class="total">1,000</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="o-section">
+						<h2 class="o-title">SAMPLE</h2>
+						<div class="o-article">
+							<h3 class="o-title">약관 동의</h3>
+							<div class="terms-agree-wrap checkAllWrap">
+								<div class="all-agree-area">
+									<div class="choice-text-wrap">
+										<label class="checkAllBtn"><input type="checkbox"><span class="text-value">전체동의</span></label>
+									</div>
+									<span class="message"><strong>이용약관에 모두 동의해주세요.</strong></span>
+								</div>
+								<div class="list-area">
+									<ul class="check-list checkAllTarget">
+										<li>
+											<div class="choice-text-wrap">
+												<span class="with-btn"><label><input type="checkbox"><span class="text-value"></span></label><button type="button">이용약관<strong class="required">(필수)</strong><em class="icon icon-required">필수</em></button></span>
+											</div>
+										</li>
+										<li>
+											<div class="choice-text-wrap">
+												<span class="with-btn"><label><input type="checkbox"><span class="text-value"></span></label><button type="button">개인정보 수집 및 이용동의<strong class="required">(필수)</strong><em class="icon icon-required">필수</em></button></span>
+											</div>
+										</li>
+										<li>
+											<div class="choice-text-wrap">
+												<span class="with-btn"><label><input type="checkbox"><span class="text-value"></span></label><button type="button">마케팅 활용 및 광고성 정보 수신동의<strong class="choice">(선택)</strong></button></span>
+											</div>
+											<span class="message">다양한 프로모션 소식 및 신규 정보를 보내드립니다.</span>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

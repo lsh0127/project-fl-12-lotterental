@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<title>롯데오토옥션글로벌</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<meta name="author" content="LOTTE auto Global">
+	<meta name="description" content="롯데오토옥션글로벌, 중고차, 옥션">
+	<meta name="keywords" content="롯데오토옥션글로벌, 중고차, 옥션">
+	<link rel="stylesheet" href="../../assets/css/import.css">
+	<script src="../../assets/libs/jquery-2.1.3.min.js"></script>
+	<script src="../../assets/libs/jquery-ui.min.js"></script>
+	<script src="../../assets/libs/swiper-bundle.min.js"></script>
+	<script src="../../assets/js/ui_common.js"></script>
+</head>
+<body>
+	<div class="wrap">
+		<div class="container">
+			<div class="contents">
+				<div class="inner">
+					<button type="button" class="btn2 btn2-tertiary" onclick="dialogOpen('#dialogChangePwInform')">비밀번호 변경 안내</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="dialog" id="dialogChangePwInform">
+		<div class="dialog-header">
+			<div class="title-box">
+				<h1 class="title">비밀번호 변경 안내</h1>
+			</div>
+			<div class="side-box">
+				<button type="button" class="btn-close" role="dialogCloseBtn">닫기</button>
+			</div>
+		</div>
+		<div class="dialog-content scroll">
+			<div class="alert-box">
+				<p>회원님은 동일한 비밀번호를 90일 이상 사용하고 계십니다.<br>소중한 개인정보 보호를 위해 <strong>비밀번호를 변경하세요.</strong></p>
+			</div>
+			<fieldset class="fieldset-wrap column">
+				<dl>
+					<div class="row">
+						<dt><label>현재 비밀번호</label></dt>
+						<dd>
+							<input type="password">
+							<div class="desc-message">
+								<p class="desc">비밀번호 (8~16자 이내, 영문, 숫자, 특수문자 사용가능)</p>
+							</div>
+						</dd>
+					</div>
+					<div class="row">
+						<dt><label>새 비밀번호</label></dt>
+						<dd>
+							<input type="password">
+							<div class="desc-message">
+								<p class="invalid">동일한 3개 글자는 적합하지 않습니다.</p>
+							</div>
+						</dd>
+						<dd>
+							<input type="password" class="is-invalid">
+							<div class="desc-message">
+								<p class="invalid">입력한 비밀번호와 일치하지 않습니다.</p>
+							</div>
+						</dd>
+					</div>
+				</dl>
+			</fieldset>
+		</div>
+		<div class="dialog-footer">
+			<div class="page-button-wrap">
+				<button type="button" class="btn2 btn2-cancle">90일 뒤 변경</button>
+				<button type="button" class="btn2 btn2-primary">비밀번호 변경</button>
+			</div>
+			<div class="inform-text-wrap">
+				<p>회원님의 개인정보보호와 안전한 거래를 위해 비밀번호 변경을 안내하고 있습니다. 현재 비밀번호 변경을 원하지 않을 경우 ’90일 뒤 변경’ 버튼을 누르면 90일 이후 다시 안내해 드립니다.</p>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

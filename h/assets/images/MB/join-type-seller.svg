@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g id="icoSeller" transform="translate(-140 -271)">
+    <rect id="사각형_565" data-name="사각형 565" width="60" height="60" transform="translate(140 271)" fill="none"/>
+    <g id="그룹_671" data-name="그룹 671" transform="translate(147 284)">
+      <g id="그룹_670" data-name="그룹 670" transform="translate(0 0)">
+        <path id="패스_626" data-name="패스 626" d="M13.28,39.69H39.24A2.279,2.279,0,0,0,41.333,38.2l5.9-15.861a2.442,2.442,0,0,0-2.092-3.417H34.588a1.179,1.179,0,0,0-.695.23L28.2,24.31a1.172,1.172,0,0,1-.705.23L1.674,24.346A2.42,2.42,0,0,0-.538,27.458L2.165,37.9A2.308,2.308,0,0,0,4.356,39.69H8.6" transform="translate(-0.336 -6.354)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <ellipse id="타원_51" data-name="타원 51" cx="1.673" cy="1.803" rx="1.673" ry="1.803" transform="translate(39.6 16.474)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <line id="선_172" data-name="선 172" x2="38.337" transform="translate(5.387 23.979)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <path id="패스_627" data-name="패스 627" d="M34.91,14.9V2.861A1.86,1.86,0,0,0,33.049,1H11.778a1.86,1.86,0,0,0-1.86,1.861V14.9" transform="translate(-3.33 -0.336)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <path id="패스_628" data-name="패스 628" d="M29.9,1.2V5.475H25.177V1.2" transform="translate(-8.454 -0.403)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+      </g>
+      <text id="SELL" transform="translate(10.196 13.98)" fill="#da291c" font-size="8" font-family="FranklinGothic-Demi, Franklin Gothic" font-weight="300"><tspan x="0" y="0" letter-spacing="0.074em">S</tspan><tspan y="0" letter-spacing="0.075em">E</tspan><tspan y="0" letter-spacing="0.074em">L</tspan><tspan y="0">L</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<title>롯데오토옥션글로벌</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<meta name="author" content="LOTTE auto Global">
+	<meta name="description" content="롯데오토옥션글로벌, 중고차, 옥션">
+	<meta name="keywords" content="롯데오토옥션글로벌, 중고차, 옥션">
+	<link rel="stylesheet" href="../../assets/css/import.css">
+	<script src="../../assets/libs/jquery-2.1.3.min.js"></script>
+	<script src="../../assets/libs/jquery-ui.min.js"></script>
+	<script src="../../assets/libs/swiper-bundle.min.js"></script>
+	<script src="../../assets/js/ui_common.js"></script>
+	<script>
+		$(function() {
+			selectRepairPart();
+		});
+	</script>
+</head>
+<body>
+	<div class="wrap">
+		<header>
+			<div class="inner">
+				<div class="top-area">
+					<h1 class="logo"><a href="#none">LOTTE auto Global</a></h1>
+					<div class="h-menu">
+						<ul>
+							<li>
+								<div class="layer-pos language">
+									<button type="button" class="btn-dropdown" component="dropdownMenu"><span class="text">Korean</span></button>
+									<div class="layer layer-dropdown">
+										<ul class="list">
+											<li><label><input type="radio" name="rdoDropdwon3"><span class="text-value">Korean</span></label></li>
+											<li><label><input type="radio" name="rdoDropdwon3"><span class="text-value">English</span></label></li>
+											<li><label><input type="radio" name="rdoDropdwon3"><span class="text-value">Spanish</span></label></li>
+											<li><label><input type="radio" name="rdoDropdwon3"><span class="text-value">Arabic</span></label></li>
+										</ul>
+									</div>
+								</div>
+							</li>
+							<li><a href="#none" class="btn-with-icon btn-signup">Sign Up</a></li>
+							<li><button type="button" class="btn-with-icon btn-login">Log In</button></li>
+							<!-- <li><button type="button" class="btn-with-icon btn-logout">LogOut</button> </li> -->
+							<li><a href="#none" class="btn-only-icon btn-cart">장바구니<i class="count">99</i></a></li>
+							<li><button type="button" class="btn-only-icon btn-alarm">알림<i class="count">3</i></button></li>
+						</ul>
+					</div>
+				</div>
+				<nav>
+					<div class="gnb">
+						<!-- ==============================
+							상태 : 메뉴 활성
+							li > a : .is-active 클래스 추가
+						============================== -->
+						<ul>
+							<li><a href="#none">Buy</a></li>
+							<li><a href="#none">Sell</a></li>
+							<li><a href="#none">Auction</a></li>
+							<li><a href="#none">Notice</a></li>
+						</ul>
+					</div>
+					<div class="lnb">
+						<ul>
+							<li>
+								<strong class="blind">Buy</strong>
+								<div>
+									<ul>
+										<li><a href="#none"><span>All Cars</span></a></li>
+										<li><a href="#none"><span>Buyer's Review</span></a></li>
+										<li><a href="#none"><span>Lotte Guarnteed</span></a></li>
+										<li><a href="#none"><span>Live Lotte</span></a></li>
+										<li><a href="#none"><span>Theme Special</span></a></li>
+									</ul>
+								</div>
+							</li>
+							<li>
+								<strong class="blind">Sell</strong>
+								<div>
+									<ul>
+										<li><a href="#none"><span>Sell export</span></a></li>
+										<li><a href="#none"><span>Seller Guide</span></a></li>
+									</ul>
+								</div>
+							</li>
+							<li>
+								<strong class="blind">Auction</strong>
+								<div>
+									<ul>
+										<li><a href="#none"><span>Live Auction</span></a></li>
+										<li><a href="#none"><span>Seller Guide</span></a></li>
+									</ul>
+								</div>
+							</li>
+							<li>
+								<strong class="blind">Notice</strong>
+								<div>
+									<ul>
+										<li><a href="#none"><span>1:1 Q&A</span></a></li>
+										<li><a href="#none"><span>Notice</span></a></li>
+										<li><a href="#none"><span>FAQ</span></a></li>
+										<li><a href="#none"><span>Manual</span></a></li>
+										<li><a href="#none"><span>Event</span></a></li>
+									</ul>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<div class="side-menu">
+						<a href="#none">#Today’s Sale</a>
+					</div>
+				</nav>
+			</div>
+		</header>
+		<aside class="quick-menu">
+			<div class="toggle-box">
+				<button type="button" class="btn-toggle"><span>Quick Menu</span></button>
+				<div class="box">
+					<div class="item">
+						<div class="swiper swiperQuick">
+							<ul class="swiper-wrapper">
+								<!-- 이미지사이즈 83x72 -->
+								<li class="swiper-slide"><button><img src="../../assets/images/@temp/car-291x187-1.png" alt=""></button></li>
+								<li class="swiper-slide"><button><img src="../../assets/images/@temp/car-291x187-2.png" alt=""></button></li>
+								<li class="swiper-slide"><button><img src="../../assets/images/@temp/car-291x187-3.png" alt=""></button></li>
+								<li class="swiper-slide"><button><img src="../../assets/images/@temp/car-291x187-4.png" alt=""></button></li>
+							</ul>
+							<div class="swiper-button-prev"></div>
+							<div class="swiper-button-next"></div>
+						</div>
+					</div>
+					<div class="item">
+						<a href="#none" class="btn btn-usertype buyer">Buyer</a>
+					</div>
+					<div class="item">
+						<a href="#none" class="btn btn-usertype seller">Seller</a>
+					</div>
+					<div class="item">
+						<a href="#none" class="btn btn-gotop">Top</a>
+					</div>
+				</div>
+			</div>
+			<div class="box callcenter">
+				<div class="item">
+					<a href="#none" class="btn-callcenter">call center</a>
+				</div>
+				<div class="item">
+					<span class="text-time">May 20, <br>10:11(KST)</span>
+				</div>
+			</div>
+		</aside>
+		<aside class="breadcrumb">
+			<div class="inner">
+				<div class="depth home">
+					<a href="#none">Home</a>
+				</div>
+				<div class="depth">
+					<div class="layer-pos">
+						<button type="button" class="btn-dropdown" component="dropdownMenu"><span class="text">Registration for sale</span></button>
+						<div class="layer layer-dropdown">
+							<ul class="list">
+								<li><a href="#none"><span class="text-value">메뉴1</span></a></li>
+								<li><a href="#none"><span class="text-value">메뉴2</span></a></li>
+								<li><a href="#none"><span class="text-value">메뉴3</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="depth">
+					<div class="layer-pos">
+						<button type="button" class="btn-dropdown" component="dropdownMenu"><span class="text">Sedan</span></button>
+						<div class="layer layer-dropdown">
+							<ul class="list">
+								<li><a href="#none"><span class="text-value">메뉴1-1</span></a></li>
+								<li><a href="#none"><span class="text-value">메뉴1-2</span></a></li>
+								<li><a href="#none"><span class="text-value">메뉴1-3</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</aside>
+		<div class="container">
+			<div class="contents">
+				<div class="inner">
+					<div class="title-summit">
+						<h2>매물 등록</h2>
+						<p><strong>차량 교체 부위</strong>를 확인 후 등록해주세요.</p>
+					</div>
+					<div class="comp-step">
+						<ol>
+							<li>1. 소유차량<br>번호 입력 및 조회</li> 
+							<li>2. 조회차량<br>연계정보 확인</li>
+							<li>3. 조회차량<br>옵션정보 확인</li>
+							<li class="current" title="현 위치">4. 차량 교체 부위<br>확인 및 등록</li>
+							<li>5. 차량<br>동작 여부 확인</li>
+							<li>6. 차량<br>매매가 등록</li>
+							<li>7. 사진/동영상<br>등록</li>
+							<li>8. 입력 정보<br>최종 확인</li>
+						</ol>
+					</div>
+
+					<fieldset class="fieldset-wrap column l-2">
+						<dl>
+							<div class="row">
+								<dt class="title"><label>차량 판금이나 교환된 부위가 있나요?</label></dt>
+								<dd>
+									<div class="choice-btn-wrap l-2 t-ic">
+										<ul>
+											<li><label><input type="radio" name="rdoGroupChBtn1"><span class="text-value">없습니다</span></label></li>
+											<li><label><input type="radio" name="rdoGroupChBtn1"><span class="text-value">있습니다</span></label></li>
+										</ul>
+									</div>
+								</dd>
+							</div>
+						</dl>
+					</fieldset>
+
+					<div class="data-table-wrap">
+						<div class="title-wrap h-3">
+							<div class="title-box">
+								<strong class="title">입금계좌 안내</strong>
+							</div>
+						</div>
+						<table class="data-table">
+							<colgroup>
+								<col style="width: 33%">
+								<col style="width: 33%">
+								<col style="width: 33%">
+							</colgroup>
+							<thead>
+								<tr>
+									<th>구분</th>
+									<th>항목</th>
+									<th>배상한도</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th rowspan="3" class="bg-none">정보상이</th>
+									<td>주행거리 상이</td>
+									<td>USD 800</td>
+								</tr>
+								<tr>
+									<td>차대각자 상이</td>
+									<td>CFR금액 전액(상품가+운임)</td>
+								</tr>
+								<tr>
+									<td>옵션상이</td>
+									<td>USD 700</td>
+								</tr>
+								<tr>
+									<th rowspan="3" class="bg-none">외관/상태불량 미고지</th>
+									<td>외판/유리 불량 미고지</td>
+									<td rowspan="3">USD 600</td>
+								</tr>
+								<tr>
+									<td>하부부식/도어부식 미고지</td>
+								</tr>
+								<tr>
+									<td>하부부식/도어부식 미고지</td>
+								</tr>
+								<tr>
+									<th rowspan="3" class="bg-none">작동불량 미고지</th>
+									<td>엔진 불량 미고지</td>
+									<td rowspan="3">USD 600</td>
+								</tr>
+								<tr>
+									<td>미션/4륜 불량 미고지</td>
+								</tr>
+								<tr>
+									<td>부품/옵션 작동 불량 미고지</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<fieldset class="fieldset-wrap row l-2">
+						<div class="title-wrap h-3">
+							<div class="title-box">
+								<strong class="title">판금/교환부위 등록</strong>
+							</div>
+						</div>
+						<dl>
+							<div class="row">
+								<dt><label>차종별 도면<em class="icon icon-required">필수</em></label></dt>
+								<dd>
+									<select>
+										<option>승용/RV</option>
+									</select>
+								</dd>
+							</div>
+						</dl>
+						<div class="repair-part repairPart l-4">
+							<div class="plan cate-1">
+								<ul class="list">
+									<li class="part-1">
+										<button>펜더</button>
+									</li>
+									<li class="part-2">
+										<button class="is-active">사이드 미러</button>
+										<div class="state">
+											<span class="r1 item-r">R1</span>
+											<span class="r2 item-r">R2</span>
+											<span class="r3 item-r">R3</span>
+											<span class="r4 item-r">R4</span>
+											<span class="c1 item-ch">C</span>
+											<span class="h1 item-ch">H</span>
+										</div>
+									</li>
+									<li class="part-3">
+										<button>도어</button>
+									</li>
+									<li class="part-4">
+										<button>사이드실 패널</button>
+									</li>
+									<li class="part-5">
+										<button>도어</button>
+									</li>
+									<li class="part-6">
+										<button>쿼터 패널</button>
+									</li>
+									<li class="part-7">
+										<button>범퍼</button>
+									</li>
+									<li class="part-8">
+										<button>후드</button>
+									</li>
+									<li class="part-9">
+										<button>전면 유리</button>
+									</li>
+									<li class="part-10">
+										<button>루프</button>
+									</li>
+									<li class="part-11">
+										<button>트렁크</button>
+									</li>
+									<li class="part-12">
+										<button>범퍼</button>
+									</li>
+									<li class="part-13">
+										<button>펜더</button>
+									</li>
+									<li class="part-14">
+										<button>사이드 미러</button>
+									</li>
+									<li class="part-15">
+										<button>도어</button>
+									</li>
+									<li class="part-16">
+										<button>사이드실 패널</button>
+									</li>
+									<li class="part-17">
+										<button>도어</button>
+									</li>
+									<li class="part-18">
+										<button>쿼터 패널</button>
+									</li>
+									<li class="part-19">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-20">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-21">
+										<button>멤버/프레임</button>
+									</li>
+									<li class="part-22">
+										<button>플로워패널</button>
+									</li>
+									<li class="part-23">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-24">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-25">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-26">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-27">
+										<button>트렁크 플로워</button>
+									</li>
+									<li class="part-28">
+										<button>리어 패널</button>
+									</li>
+								</ul>
+							</div>
+							<div class="plan cate-2" style="display: none;">
+								<ul class="list">
+									<li class="part-1">
+										<button>펜더</button>
+									</li>
+									<li class="part-2">
+										<button>사이드 미러</button>
+									</li>
+									<li class="part-3">
+										<button>도어</button>
+									</li>
+									<li class="part-4">
+										<button>사이드실 패널</button>
+									</li>
+									<li class="part-5">
+										<button>도어</button>
+									</li>
+									<li class="part-6">
+										<button>쿼터 패널</button>
+									</li>
+									<li class="part-7">
+										<button>범퍼</button>
+									</li>
+									<li class="part-8">
+										<button>후드</button>
+									</li>
+									<li class="part-9">
+										<button>전면 유리</button>
+									</li>
+									<li class="part-10">
+										<button>루프</button>
+									</li>
+									<li class="part-11">
+										<button>트렁크</button>
+									</li>
+									<li class="part-12">
+										<button>범퍼</button>
+									</li>
+									<li class="part-13">
+										<button>사이드 미러</button>
+									</li>
+									<li class="part-14">
+										<button>펜더</button>
+									</li>
+									<li class="part-15">
+										<button>도어</button>
+									</li>
+									<li class="part-16">
+										<button>사이드실 패널</button>
+									</li>
+									<li class="part-17">
+										<button>도어</button>
+									</li>
+									<li class="part-18">
+										<button>쿼터 패널</button>
+									</li>
+									<li class="part-19">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-20">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-21">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-22">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-23">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-24">
+										<button>플로워패널</button>
+									</li>
+									<li class="part-25">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-26">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-27">
+										<button>멤버 / 프레임</button>
+									</li>
+								</ul>
+							</div>
+							<div class="plan cate-3" style="display: none;">
+								<ul class="list">
+									<li class="part-1">
+										<button>펜더</button>
+									</li>
+									<li class="part-2">
+										<button>사이드 미러</button>
+									</li>
+									<li class="part-3">
+										<button>도어</button>
+									</li>
+									<li class="part-4">
+										<button>사이드실 패널</button>
+									</li>
+									<li class="part-5">
+										<button>도어</button>
+									</li>
+									<li class="part-6">
+										<button>쿼터 패널</button>
+									</li>
+									<li class="part-7">
+										<button>범퍼</button>
+									</li>
+									<li class="part-8">
+										<button>후드</button>
+									</li>
+									<li class="part-9">
+										<button>전면 유리</button>
+									</li>
+									<li class="part-10">
+										<button>루프</button>
+									</li>
+									<li class="part-11">
+										<button>적재함게이트</button>
+									</li>
+									<li class="part-12">
+										<button>범퍼</button>
+									</li>
+									<li class="part-13">
+										<button>펜더</button>
+									</li>
+									<li class="part-14">
+										<button>사이드 미러</button>
+									</li>
+									<li class="part-15">
+										<button>도어</button>
+									</li>
+									<li class="part-16">
+										<button>사이드실 패널</button>
+									</li>
+									<li class="part-17">
+										<button>도어</button>
+									</li>
+									<li class="part-18">
+										<button>쿼터 패널</button>
+									</li>
+									<li class="part-19">
+										<button>적재함패널</button>
+									</li>
+									<li class="part-20">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-21">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-22">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-23">
+										<button>플로워패널</button>
+									</li>
+									<li class="part-24">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-25">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-26">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-27">
+										<button>적재함 플로워패널</button>
+									</li>
+									<li class="part-28">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-29">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-30">
+										<button>멤버 / 프레임</button>
+									</li>
+								</ul>
+							</div>
+							<div class="plan cate-4" style="display: none;">
+								<ul class="list">
+									<li class="part-1">
+										<button>코너패널</button>
+									</li>
+									<li class="part-2">
+										<button>사이드 미러</button>
+									</li>
+									<li class="part-3">
+										<button>도어</button>
+									</li>
+									<li class="part-4">
+										<button>사이드실 패널</button>
+									</li>
+									<li class="part-5">
+										<button>쿼터 패널</button>
+									</li>
+									<li class="part-6">
+										<button>적재함 게이트</button>
+									</li>
+									<li class="part-7">
+										<button>범퍼</button>
+									</li>
+									<li class="part-8">
+										<button>후드</button>
+									</li>
+									<li class="part-9">
+										<button>전면 유리</button>
+									</li>
+									<li class="part-10">
+										<button>루프</button>
+									</li>
+									<li class="part-11">
+										<button>적재함 플로워패널</button>
+									</li>
+									<li class="part-12">
+										<button>적재함 게이트</button>
+									</li>
+									<li class="part-13">
+										<button>범퍼</button>
+									</li>
+									<li class="part-14">
+										<button>펜더</button>
+									</li>
+									<li class="part-15">
+										<button>사이드 미러</button>
+									</li>
+									<li class="part-16">
+										<button>도어</button>
+									</li>
+									<li class="part-17">
+										<button>사이드실 패널</button>
+									</li>
+									<li class="part-18">
+										<button>쿼터 패널</button>
+									</li>
+									<li class="part-19">
+										<button>조수석 적재함게이트</button>
+									</li>
+									<li class="part-20">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-21">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-22">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-23">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-24">
+										<button>멤버 / 프레임</button>
+									</li>
+									<li class="part-25">
+										<button>멤버 / 프레임</button>
+									</li>
+								</ul>
+							</div>
+							<div class="remark-box">
+								<strong class="title">스크래치 & 찌그러짐 안내</strong>
+								<div class="item-box">
+									<dl>
+										<div class="row r">
+											<dt>R1.</dt>
+											<dd>5cm 미만</dd>
+										</div>
+										<div class="row r">
+											<dt>R2.</dt>
+											<dd>5cm 이상 ~ 10cm 이하</dd>
+										</div>
+										<div class="row r">
+											<dt>R3.</dt>
+											<dd>10cm 이상~ 20cm 이하</dd>
+										</div>
+										<div class="row r">
+											<dt>R4.</dt>
+											<dd>20cm 초과</dd>
+										</div>
+										<div class="row ch">
+											<dt>C.</dt>
+											<dd>변색</dd>
+										</div>
+										<div class="row ch">
+											<dt>H.</dt>
+											<dd>구멍</dd>
+										</div>
+									</dl>
+									<dl class="kind">
+										<div class="row">
+											<dt><span class="remark-part r">R</span></dt>
+											<dd>Repairable</dd>
+										</div>
+										<div class="row">
+											<dt><span class="remark-part ch">C</span></dt>
+											<dd>Corrosion</dd>
+										</div>
+										<div class="row">
+											<dt><span class="remark-part ch">H</span></dt>
+											<dd>Hole</dd>
+										</div>
+									</dl>
+								</div>
+							</div>
+							<div class="layer-part layerPart is-active">
+								<div class="item-box">
+									<label class="r"><input type="radio" name="rdoRepairPartR"><span class="text-value">R1</span></label>
+									<label class="r"><input type="radio" name="rdoRepairPartR"><span class="text-value">R2</span></label>
+									<label class="r"><input type="radio" name="rdoRepairPartR"><span class="text-value">R3</span></label>
+									<label class="r"><input type="radio" name="rdoRepairPartR"><span class="text-value">R4</span></label>
+									<label class="ch"><input type="radio" name="rdoRepairPartCH"><span class="text-value">C</span></label>
+									<label class="ch"><input type="radio" name="rdoRepairPartCH"><span class="text-value">H</span></label>
+								</div>
+								<button type="button" class="btn2 btn2-tertiary">확인</button>
+							</div>
+						</div>
+					</fieldset>
+					<div class="page-button-wrap">
+						<button type="button" class="btn2 btn2-secondary">이전</button>
+						<button type="button" class="btn2 btn2-primary">다음</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<div class="inner">
+				<div class="fnb-wrap">
+					<div class="fnb">
+						<ul>
+							<li><a href="#none">About Us</a></li>
+							<li><a href="#none"><strong class="c-2">Privacy policy</strong></a></li>
+							<li><a href="#none">Terms of service</a></li>
+							<li><a href="#none">Service center</a></li>
+							<li><a href="#none">Site map</a></li>
+							<li><a href="#none"><strong>Brand introduction</strong></a></li>
+						</ul>
+					</div>
+					<div class="family-site">
+						<select>
+							<option>LOTTE Family</option>
+						</select>
+					</div>
+				</div>
+				<div class="address-wrap">
+					<div class="logo">
+						<span>LOTTE auto Global</span>
+					</div>
+					<address>
+						<strong class="title">Lotte Rental Co., Ltd.</strong>
+						<div class="row">
+							<span>CEO Kim Hyun-soo</span>
+							<span>8th floor, Shinwon Vision Tower, 88, Jeonpa-ro, Dongan-gu, Anyang-si, Gyeonggi-do</span>
+							<span>Seoul Headquarters : 6th to 9th floor, KT Tower, 422 Teheran-ro, Gangnam-gu, Seoul</span>
+						</div>
+						<div class="row">
+							<span>Company Registration Number : 214-87-79183</span>
+							<span>Mail-order business report number : No. 2010-Gyeonggi Anyang-No.420</span>
+							<span>Chief Privacy Officer Choi Ji-young</span>
+						</div>
+						<div class="row">
+							<span><strong>Seller inquiry : 000-0000-0000</strong></span>
+							<span><strong>Buyer inquiry : 000-000-0000</strong></span>
+						</div>
+						<div class="copyright">
+							<span>Copyrightⓒ LOTTE rental co.ltd. All Rights Reserved.</span>
+						</div>
+					</address>
+					<div class="social">
+						<dl>
+							<div class="row">
+								<dt>Social Media</dt>
+							</div>
+							<div class="row">
+								<dd><a href="#none" class="btn-sns facebook btn-only-icon">Facebook</a></dd>
+								<dd><a href="#none" class="btn-sns instagram btn-only-icon">Instagram</a></dd>
+								<dd><a href="#none" class="btn-sns youtube btn-only-icon">YouTube</a></dd>
+							</div>
+						</dl>
+						<ul>
+							<li><a href="#none" class="btn-app android">Android App Download</a></li>
+							<li><a href="#none" class="btn-app ios">IOS App Download</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</div>
+</body>
+</html>

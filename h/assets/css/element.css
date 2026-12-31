@@ -1,0 +1,136 @@
+
+/*==================================================
+	icon
+==================================================*/
+
+/* 공통영역/GNB,FOOTER,QUICK ========== */
+/* header */
+.icon-language {width: 18px; height: 18px; background-image: url('../images/common/icon-language.svg');}
+.icon-signup {width: 20px; height: 20px; background-image: url('../images/common/icon-signup.svg');}
+.icon-login {width: 20px; height: 20px; background-image: url('../images/common/icon-login.svg');}
+.icon-logout {width: 20px; height: 20px; background-image: url('../images/common/icon-logout.svg');}
+.icon-cart {width: 22px; height: 22px; background-image: url('../images/common/icon-cart.svg');}
+.icon-alarm {width: 22px; height: 22px; background-image: url('../images/common/icon-alarm.svg');}
+/* quick-menu */
+.icon-chatbot {width: 22px; height: 19px; background-image: url('../images/common/icon-chatbot.svg');}
+.icon-email {width: 18px; height: 13px; background-image: url('../images/common/icon-email.svg');}
+.icon-seller {width: 20px; height: 20px; background-image: url('../images/common/icon-seller.svg');}
+.icon-buyer {width: 20px; height: 20px; background-image: url('../images/common/icon-buyer.svg');}
+.icon-more {width: 16px; height: 8px; background-image: url('../images/common/icon-more.svg');}
+/* footer/sns*/
+.btn-sns.btn-only-icon {width: 24px; height: 24px;}
+.btn-sns.facebook {background-image: url('../images/common/sns-facebook.png');}
+.btn-sns.instagram {background-image: url('../images/common/sns-instagram.png');}
+.btn-sns.youtube {background-image: url('../images/common/sns-youtube.png');}
+/* footer/app */
+.btn-app {height: 32px; padding: 0 26px 0 50px; border-radius: 2px; border: 1px solid #E0E0E0; font-size: 1.2rem; font-weight: 700; color: rgba(153, 153, 153, .9); text-align: center; line-height: 32px; white-space: nowrap;}
+.btn-app.android {background: url('../images/common/app-android.png') no-repeat left 8px center;}
+.btn-app.ios {background: url('../images/common/app-ios.png') no-repeat left 8px center;}
+
+/* GLOBAL ========== */
+.icon {display: inline-block; background-repeat: no-repeat; background-position: center center; font: 0/0 icon; vertical-align: middle;}
+.icon-required::before{content:'*'; margin:0 5px; font-size:1.4rem; font-weight:600; color:#DA291C;}
+
+
+
+
+
+/*==================================================
+	국기
+==================================================*/
+.text-country {display: inline-flex; font-size: 1.6rem; font-weight: 700; color: #999; line-height: 28px;}
+.text-country .icon.country {margin-right: 8px;}
+.icon.country {width: 36px; height: 23px;}
+.icon.country.code-001 {background-image: url('../../assets/images/country/country-001.png');}
+.icon.country.code-002 {background-image: url('../../assets/images/country/country-002.png');}
+.icon.country.code-003 {background-image: url('../../assets/images/country/country-003.png');}
+
+
+
+
+
+/*==================================================
+	제조사
+==================================================*/
+.text-brand {}
+.text-brand .icon.brand {}
+.icon.brand {width: 30px; height: 20px;}
+/* 제조사/국내 */
+.icon.brand.code-a01 {background-image: url('../../assets/images/brand/hyu.png');}
+.icon.brand.code-a02 {background-image: url('../../assets/images/brand/kia.png');}
+.icon.brand.code-a03 {background-image: url('../../assets/images/brand/ssa.png');}
+/* 제조사/국외 */
+.icon.brand.code-b01 {background-image: url('../../assets/images/brand/bmw.png');}
+.icon.brand.code-b02 {background-image: url('../../assets/images/brand/gmd.png');}
+.icon.brand.code-b03 {background-image: url('../../assets/images/brand/mer.png');}
+.icon.brand.code-b04 {background-image: url('../../assets/images/brand/ren.png');}
+
+
+
+
+
+/*==================================================
+	badge
+==================================================*/
+
+.badge-wrap {margin-bottom: 12px;}
+.badge-wrap .item {height: 26px; margin-right: 4px; padding: 0 18px; border-radius: 2px; border: 1px solid; font-size: 1.2rem; font-weight: 600; line-height: 26px;}
+.badge-wrap .item.cate-1 {border-color: #222; color: #FFF; background-color: #222;}
+.badge-wrap .item.cate-2 {border-color: #FA3F20; color: #DA291C; background-color: #FFF;}
+.badge-wrap .with-icon {padding: 0 6px 0 32px; background-repeat: no-repeat; background-position: left 10px center;}
+.badge-wrap .with-icon.gua {background-image: url('../images/icon/badge-guarantee.png');}
+
+.badge-wrap .item-auction {height: 48px; padding: 16px 24px 16px 56px; border-radius: 4px; font-weight: 600; color: #000; background-color: #F5F6F8; background-repeat: no-repeat; background-position: left 24px center;}
+.badge-wrap .item-auction.cate-1 {color: #DA291C; background-image: url('../images/icon/badge-auction-success.png');}
+.badge-wrap .item-auction.cate-2 {background-image: url('../images/icon/badge-auction-bidding.png');}
+.badge-wrap .item-auction.cate-3 {background-image: url('../images/icon/badge-auction-waiting.png');}
+
+/*  */
+.badge-order {height: 20px; padding: 2px 12px; border-radius: 20px; border: 1px solid; font-size: 1.2rem; font-weight: 700; white-space: nowrap;}
+.badge-order.cate-1 {border-color: #DA291C; color: #DA291C;}
+.badge-order.cate-2 {border-color: #000; color: #000;}
+
+/* (세부분류가 없거나 아직 안되어 있음) */
+.badge-b {flex: 0 0 auto; display: inline-flex; align-self:flex-start; height: 22px; padding: 3px 10px; border-radius: 2px; font-size: 1.2rem; font-weight: 600; color: #FFF; background-color: #DA291C;}
+.badge-b.cate-1 {}
+.badge-b.cate-2 {}
+
+
+
+
+
+/*==================================================
+	차량색상
+==================================================*/
+
+.choice-color-wrap {}
+.choice-color-wrap ul {display: flex; justify-content: flex-start; align-items: stretch; flex-wrap: wrap;}
+.choice-color-wrap ul li {flex: 0 0 auto; margin: 20px 0;}
+
+.choice-color-wrap label {display: flex; align-items: center; position: relative; width: 80px; margin: 0 4px;}
+.choice-color-wrap label input {position: absolute; left: 0; right: 0; top: 0; bottom: 0; cursor: pointer;}
+.choice-color-wrap label .car-c {border-radius: 50%;}
+.choice-color-wrap label .text-value {display: flex; justify-content: center; align-items: center;}
+.choice-color-wrap label input:checked {}
+.choice-color-wrap label input:checked ~ .car-c {border: 4px solid #DA291C;}
+.choice-color-wrap label input:checked ~ .car-c span {border-color: #FFF;}
+/* size */
+.choice-color-wrap.s-sm {}
+.choice-color-wrap.s-sm label .car-c {flex: 0 0 20px; width: 20px; height: 20px;}
+.choice-color-wrap.s-sm label .text-value {margin: 0 0 0 10px;}
+.choice-color-wrap.s-lg label {flex-direction: column; width: 80px; margin: 0 4px;}
+.choice-color-wrap.s-lg label input {}
+.choice-color-wrap.s-lg label .car-c {width: 60px; height: 60px; margin: 0 10px;}
+.choice-color-wrap.s-lg label .text-value {margin-top: 8px;}
+/* 정렬 */
+.choice-color-wrap.l-3 ul li {flex-basis: calc(33.3%);}
+/* 색상 */
+.choice-color-wrap .car-c span {overflow: hidden; display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #C1C1C1;}
+.choice-color-wrap .car-c.silver {background-color: #CBCBCB;}
+.choice-color-wrap .car-c.black {background-color: #000;}
+.choice-color-wrap .car-c.White {background-color: #FFF;}
+.choice-color-wrap .car-c.pearl {background-color: #E3E4DF;}
+.choice-color-wrap .car-c.ivory {background-color: #E6E5D8;}
+.choice-color-wrap .car-c.beige {background-color: #B39B81;}
+.choice-color-wrap .car-c.gunmetal {background-color: #8B8A88;}
+.choice-color-wrap .car-c.blue {background-color: #1961B3;}

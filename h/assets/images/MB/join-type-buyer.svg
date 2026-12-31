@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g id="icoBuyer" transform="translate(6.472 10.472)">
+    <rect id="사각형_566" data-name="사각형 566" width="60" height="60" transform="translate(-6.472 -10.472)" fill="none"/>
+    <g id="그룹_740" data-name="그룹 740" transform="translate(-2 1)">
+      <g id="그룹_674" data-name="그룹 674" transform="translate(0 -0.001)">
+        <path id="패스_629" data-name="패스 629" d="M6.694,55.324H3.589A2.589,2.589,0,0,1,1,52.736v-5a2.589,2.589,0,0,1,2.589-2.589H17.805" transform="translate(-0.472 -21.311)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <path id="패스_630" data-name="패스 630" d="M13.228,33.222l3.056-6.759a1.041,1.041,0,0,1,.949-.612h16.4a1.041,1.041,0,0,1,1.015.81l2.477,8.57a1.041,1.041,0,0,0,1.015.81h2.81A2.257,2.257,0,0,1,43.211,38.3v5.66a2.257,2.257,0,0,1-2.257,2.257H36.809" transform="translate(-6.244 -12.201)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <line id="선_173" data-name="선 173" x1="10.905" transform="translate(13.313 34.013)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <path id="패스_631" data-name="패스 631" d="M45.867,61.581a3.174,3.174,0,1,0,3.174-3.174A3.174,3.174,0,0,0,45.867,61.581Z" transform="translate(-21.649 -27.568)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <path id="패스_632" data-name="패스 632" d="M12.621,61.581A3.174,3.174,0,1,0,15.8,58.407,3.174,3.174,0,0,0,12.621,61.581Z" transform="translate(-5.957 -27.568)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+      </g>
+      <text id="BUY" transform="translate(31.3 19.377)" fill="#da291c" font-size="8" font-family="FranklinGothic-Demi, Franklin Gothic" font-weight="300"><tspan x="0" y="0" letter-spacing="0.074em">BU</tspan><tspan y="0">Y</tspan></text>
+      <g id="그룹_676" data-name="그룹 676" transform="translate(0 -0.001)">
+        <path id="패스_633" data-name="패스 633" d="M52.266,21.485V17.891a1.4,1.4,0,0,1,1.493-1.29H74.372a1.4,1.4,0,0,1,1.493,1.29V40.558a1.4,1.4,0,0,1-1.493,1.29H67.031" transform="translate(-24.766 -7.835)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+        <path id="패스_634" data-name="패스 634" d="M63.118,10.936V5.468a4.468,4.468,0,0,1,8.936,0v5.468" transform="translate(-28.618 -0.472)" fill="none" stroke="#1d1d1b" stroke-linecap="round" stroke-miterlimit="10" stroke-width="1.2"/>
+      </g>
+    </g>
+  </g>
+</svg>

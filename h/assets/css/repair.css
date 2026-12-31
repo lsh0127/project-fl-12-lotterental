@@ -1,0 +1,479 @@
+
+/*==================================================
+	차량상태정보
+==================================================*/
+
+.repair-part {position: relative;}
+/* 상태정보/판금교환부위등록 */
+.repair-part .plan {position: relative; background-repeat: no-repeat;}
+.repair-part .plan ul.list {}
+.repair-part .plan ul.list > li {display: flex; position: absolute;}
+.repair-part .plan ul.list > li button {height: 25px; padding: 0 12px; border-radius: 25px; border: none; color: #FFF; background-color: rgba(0, 0, 0, .2);}
+.repair-part .plan ul.list > li button:hover {background-color: rgba(0, 0, 0, 1);}
+.repair-part .plan ul.list > li button.is-active {background-color: rgba(0, 0, 0, 1);}
+.repair-part .plan ul.list > li button {}
+/* 상태정보/판금교환부위등록/체크된 */
+.repair-part .plan .state {display: flex; position: relative; z-index: 1;}
+.repair-part .plan .state span {width: 25px; height: 25px; margin-left: 5px; border-radius: 25px; font-size: 1.3rem; font-weight: 700; color: #FFF; text-align: center; line-height: 26px;}
+.repair-part .plan .state .item-r {background-color: #FA3F20;}
+.repair-part .plan .state .item-ch {background-color: #437DF1;}
+/* 상태정보/범례 */
+.repair-part .remark-box {display: flex; flex-direction: column; align-items: center; margin-top: 40px; padding: 24px; border-radius: 8px; background-color: #F5F6F8;}
+.repair-part .remark-box .title {margin-bottom: 16px; font-weight: 700;}
+.repair-part .remark-box .item-box {display: flex; justify-content: center;}
+.repair-part .remark-box .item-box dl {display: flex; flex-wrap: wrap;}
+.repair-part .remark-box .item-box dl + dl {margin-left: 32px; padding-left: 32px; border-left: 1px solid #E0E0E0;}
+.repair-part .remark-box .item-box dl .row {display: flex; align-items: center; margin: 0 12px;}
+.repair-part .remark-box .item-box dl .row dt {margin-right: 4px; font-weight: 700;}
+.repair-part .remark-box .item-box dl .row dd {}
+.repair-part .remark-box .item-box dl .row.r dt {color: #DA291C;}
+.repair-part .remark-box .item-box dl .row.ch dt {color: #437DF1;}
+.repair-part .remark-box .remark-part {width: 20px; height: 20px; margin-right: 4px; border-radius: 50%; font-size: 1.2rem; font-weight: 700; color: #FFF; text-align: center; line-height: 21px;}
+.repair-part .remark-box .remark-part.r {background-color: #DA291C;}
+.repair-part .remark-box .remark-part.ch {background-color: #437DF1;}
+/* 상태정보/범례/커스텀/board */
+.board-view .repair-part .remark-box {align-items: flex-start; margin-top: 24px; padding: 0 12px 20px; border-bottom: 1px solid #E0E0E0; background-color: transparent;}
+.board-view .repair-part .remark-box .title {margin: 0 0 8px 8px;}
+.board-view .repair-part .remark-box .item-box {justify-content: flex-start;}
+.board-view .repair-part .remark-box .item-box dl {}
+.board-view .repair-part .remark-box .item-box dl.kind {flex-wrap: nowrap;}
+.board-view .repair-part .remark-box .item-box dl + dl {margin-left: 16px; padding-left: 24px;}
+.board-view .repair-part .remark-box .item-box dl .row {margin: 4px 8px;}
+/* 상태정보/layer */
+.repair-part .layer-part {display: none; position: absolute; z-index: 10; top: 0; left: 0; margin-top: 32px; padding: 16px 24px; border-radius: 12px; background-color: rgba(0, 0, 0, .7);}
+.repair-part .layer-part.is-active {display: block;}
+.repair-part .layer-part .btn2 {width: 100%;}
+.repair-part .layer-part .item-box {display: flex; margin-bottom: 12px;}
+.repair-part .layer-part .item-box label {}
+.repair-part .layer-part .item-box label + label {margin-left: 14px;}
+.repair-part .layer-part .item-box label input {position: absolute;}
+.repair-part .layer-part .item-box label input + .text-value {display: block; width: 25px; height: 25px; border-radius: 25px; font-size: 1.3rem; font-weight: 700; text-align: center; line-height: 26px; background-color: #FFF;}
+.repair-part .layer-part .item-box label.r input + .text-value {color: #FA3F20;}
+.repair-part .layer-part .item-box label.ch input + .text-value {color: #437DF1;}
+.repair-part .layer-part .item-box label.r input:checked + .text-value {color: #FFF; background-color: #FA3F20;}
+.repair-part .layer-part .item-box label.ch input:checked + .text-value {color: #FFF; background-color: #437DF1;}
+/* 상태정보/판금교환부위등록/4단 */
+.repair-part.l-4 .plan {height: 613px; background-position: left top;}
+.repair-part.l-4 .plan.cate-1 {background-image: url('../images/SP/repair-part-l4-1.png');}
+.repair-part.l-4 .plan.cate-2 {background-image: url('../images/SP/repair-part-l4-2.png');}
+.repair-part.l-4 .plan.cate-3 {background-image: url('../images/SP/repair-part-l4-3.png');}
+.repair-part.l-4 .plan.cate-4 {background-image: url('../images/SP/repair-part-l4-4.png');}
+/* 상태정보/판금교환부위등록/3단 */
+.repair-part.l-3 .plan {width: 732px; height: 1205px; margin: 0 auto; background-position: center top;}
+.repair-part.l-3 .plan.cate-1 {background-image: url('../images/SP/repair-part-l3-1.png');}
+.repair-part.l-3 .plan.cate-2 {background-image: url('../images/SP/repair-part-l3-2.png');}
+.repair-part.l-3 .plan.cate-3 {background-image: url('../images/SP/repair-part-l3-3.png');}
+.repair-part.l-3 .plan.cate-4 {background-image: url('../images/SP/repair-part-l3-4.png');}
+
+
+
+/* 상태정보/label 위치값/공통 ========== */
+/* 공통/승용차 */
+/* 승용차/좌 */
+.repair-part .plan.cate-1 ul.list li.part-1 {top: 0; margin-top: 140px; margin-left: 70px;}
+.repair-part .plan.cate-1 ul.list li.part-2 {top: 0; margin-top: 230px; margin-left: 40px;}
+.repair-part .plan.cate-1 ul.list li.part-3 {top: 0; margin-top: 280px; margin-left: 40px;}
+.repair-part .plan.cate-1 ul.list li.part-4 {top: 0; margin-top: 330px; margin-left: 0;}
+.repair-part .plan.cate-1 ul.list li.part-5 {top: 0; margin-top: 380px; margin-left: 40px;}
+.repair-part .plan.cate-1 ul.list li.part-6 {top: 0; margin-top: 470px; margin-left: 60px;}
+/* 승용차/상 */
+.repair-part .plan.cate-1 ul.list li.part-7 {top: 0; margin-top: 45px; margin-left: 20px;}
+.repair-part .plan.cate-1 ul.list li.part-8 {top: 0; margin-top: 125px; margin-left: 20px;}
+.repair-part .plan.cate-1 ul.list li.part-9 {top: 0; margin-top: 230px; margin-left: 5px;}
+.repair-part .plan.cate-1 ul.list li.part-10 {top: 0; margin-top: 350px; margin-left: 20px;}
+.repair-part .plan.cate-1 ul.list li.part-11 {top: 0; margin-top: 528px; margin-left: 15px;}
+.repair-part .plan.cate-1 ul.list li.part-12 {top: 0; margin-top: 565px; margin-left: 20px;}
+/* 승용차/우 */
+.repair-part .plan.cate-1 ul.list li.part-13 {top: 0; margin-top: 140px; margin-left: 20px;}
+.repair-part .plan.cate-1 ul.list li.part-14 {top: 0; margin-top: 230px; margin-left: 5px;}
+.repair-part .plan.cate-1 ul.list li.part-15 {top: 0; margin-top: 280px; margin-left: 50px;}
+.repair-part .plan.cate-1 ul.list li.part-16 {top: 0; margin-top: 330px; margin-left: 35px;}
+.repair-part .plan.cate-1 ul.list li.part-17 {top: 0; margin-top: 380px; margin-left: 50px;}
+.repair-part .plan.cate-1 ul.list li.part-18 {top: 0; margin-top: 470px; margin-left: 0;}
+/* 승용차/하 */
+.repair-part .plan.cate-1 ul.list li.part-19 {top: 0; margin-top: 140px; margin-left: 5px;}
+.repair-part .plan.cate-1 ul.list li.part-20 {top: 0; margin-top: 140px; margin-left: 195px;}
+.repair-part .plan.cate-1 ul.list li.part-21 {top: 0; margin-top: 227px; margin-left: 102px;}
+.repair-part .plan.cate-1 ul.list li.part-22 {top: 0; margin-top: 300px; margin-left: 105px;}
+.repair-part .plan.cate-1 ul.list li.part-23 {top: 0; margin-top: 340px; margin-left: 0;}
+.repair-part .plan.cate-1 ul.list li.part-24 {top: 0; margin-top: 340px; margin-left: 195px;}
+.repair-part .plan.cate-1 ul.list li.part-25 {top: 0; margin-top: 440px; margin-left: 0;}
+.repair-part .plan.cate-1 ul.list li.part-26 {top: 0; margin-top: 440px; margin-left: 199px;}
+.repair-part .plan.cate-1 ul.list li.part-27 {top: 0; margin-top: 465px; margin-left: 97px;}
+.repair-part .plan.cate-1 ul.list li.part-28 {top: 0; margin-top: 512px; margin-left: 110px;}
+
+/* 공통/승합차 */
+/* 승합차/좌 */
+.repair-part .plan.cate-2 ul.list li.part-1 {top: 0; margin-top: 130px; margin-left: 0;}
+.repair-part .plan.cate-2 ul.list li.part-2 {top: 0; margin-top: 130px; margin-left: 70px;}
+.repair-part .plan.cate-2 ul.list li.part-3 {top: 0; margin-top: 190px; margin-left: 40px;}
+.repair-part .plan.cate-2 ul.list li.part-4 {top: 0; margin-top: 245px; margin-left: 10px;}
+.repair-part .plan.cate-2 ul.list li.part-5 {top: 0; margin-top: 320px; margin-left: 40px;}
+.repair-part .plan.cate-2 ul.list li.part-6 {top: 0; margin-top: 460px; margin-left: 40px;}
+/* 승합차/상 */
+.repair-part .plan.cate-2 ul.list li.part-7 {top: 0; margin-top: 45px; margin-left: 15px;}
+.repair-part .plan.cate-2 ul.list li.part-8 {top: 0; margin-top: 98px; margin-left: 15px;}
+.repair-part .plan.cate-2 ul.list li.part-9 {top: 0; margin-top: 132px; margin-left: 0;}
+.repair-part .plan.cate-2 ul.list li.part-10 {top: 0; margin-top: 300px; margin-left: 15px;}
+.repair-part .plan.cate-2 ul.list li.part-11 {top: 0; margin-top: 502px; margin-left: 10px;}
+.repair-part .plan.cate-2 ul.list li.part-12 {top: 0; margin-top: 565px; margin-left: 15px;}
+/* 승합차/우 */
+.repair-part .plan.cate-2 ul.list li.part-13 {top: 0; margin-top: 130px; margin-left: 0;}
+.repair-part .plan.cate-2 ul.list li.part-14 {top: 0; margin-top: 130px; margin-left: 110px;}
+.repair-part .plan.cate-2 ul.list li.part-15 {top: 0; margin-top: 190px; margin-left: 70px;}
+.repair-part .plan.cate-2 ul.list li.part-16 {top: 0; margin-top: 245px; margin-left: 40px;}
+.repair-part .plan.cate-2 ul.list li.part-17 {top: 0; margin-top: 320px; margin-left: 70px;}
+.repair-part .plan.cate-2 ul.list li.part-18 {top: 0; margin-top: 460px; margin-left: 40px;}
+/* 승합차/하 */
+.repair-part .plan.cate-2 ul.list li.part-19 {top: 0; margin-top: 150px; margin-left: 0;}
+.repair-part .plan.cate-2 ul.list li.part-20 {top: 0; margin-top: 150px; margin-left: 197px;}
+.repair-part .plan.cate-2 ul.list li.part-21 {top: 0; margin-top: 226px; margin-left: 98px;}
+.repair-part .plan.cate-2 ul.list li.part-22 {top: 0; margin-top: 315px; margin-left: 0;}
+.repair-part .plan.cate-2 ul.list li.part-23 {top: 0; margin-top: 315px; margin-left: 197px;}
+.repair-part .plan.cate-2 ul.list li.part-24 {top: 0; margin-top: 380px; margin-left: 105px;}
+.repair-part .plan.cate-2 ul.list li.part-25 {top: 0; margin-top: 435px; margin-left: 0;}
+.repair-part .plan.cate-2 ul.list li.part-26 {top: 0; margin-top: 435px; margin-left: 197px;}
+.repair-part .plan.cate-2 ul.list li.part-27 {top: 0; margin-top: 511px; margin-left: 98px;}
+
+/* 공통/픽업 */
+/* 픽업/좌 */
+.repair-part .plan.cate-3 ul.list li.part-1 {top: 0; margin-top: 160px; margin-left: 50px;}
+.repair-part .plan.cate-3 ul.list li.part-2 {top: 0; margin-top: 220px; margin-left: 30px;}
+.repair-part .plan.cate-3 ul.list li.part-3 {top: 0; margin-top: 265px; margin-left: 30px;}
+.repair-part .plan.cate-3 ul.list li.part-4 {top: 0; margin-top: 310px; margin-left: 0;}
+.repair-part .plan.cate-3 ul.list li.part-5 {top: 0; margin-top: 355px; margin-left: 30px;}
+.repair-part .plan.cate-3 ul.list li.part-6 {top: 0; margin-top: 440px; margin-left: 55px;}
+/* 픽업/상 */
+.repair-part .plan.cate-3 ul.list li.part-7 {top: 0; margin-top: 45px; margin-left: 26px;}
+.repair-part .plan.cate-3 ul.list li.part-8 {top: 0; margin-top: 135px; margin-left: 26px;}
+.repair-part .plan.cate-3 ul.list li.part-9 {top: 0; margin-top: 230px; margin-left: 10px;}
+.repair-part .plan.cate-3 ul.list li.part-10 {top: 0; margin-top: 320px; margin-left: 26px;}
+.repair-part .plan.cate-3 ul.list li.part-11 {top: 0; margin-top: 530px; margin-left: 0;}
+.repair-part .plan.cate-3 ul.list li.part-12 {top: 0; margin-top: 565px; margin-left: 26px;}
+/* 픽업/우 */
+.repair-part .plan.cate-3 ul.list li.part-13 {top: 0; margin-top: 160px; margin-left: 37px;}
+.repair-part .plan.cate-3 ul.list li.part-14 {top: 0; margin-top: 220px; margin-left: 14px;}
+.repair-part .plan.cate-3 ul.list li.part-15 {top: 0; margin-top: 265px; margin-left: 57px;}
+.repair-part .plan.cate-3 ul.list li.part-16 {top: 0; margin-top: 310px; margin-left: 32px;}
+.repair-part .plan.cate-3 ul.list li.part-17 {top: 0; margin-top: 355px; margin-left: 59px;}
+.repair-part .plan.cate-3 ul.list li.part-18 {top: 0; margin-top: 440px; margin-left: 0;}
+.repair-part .plan.cate-3 ul.list li.part-19 {top: 0; margin-top: 505px; margin-left: 0;}
+/* 픽업/하 */
+.repair-part .plan.cate-3 ul.list li.part-20 {top: 0; margin-top: 140px; margin-left: 0;}
+.repair-part .plan.cate-3 ul.list li.part-21 {top: 0; margin-top: 140px; margin-left: 198px;}
+.repair-part .plan.cate-3 ul.list li.part-22 {top: 0; margin-top: 227px; margin-left: 98px;}
+.repair-part .plan.cate-3 ul.list li.part-23 {top: 0; margin-top: 295px; margin-left: 105px;}
+.repair-part .plan.cate-3 ul.list li.part-24 {top: 0; margin-top: 325px; margin-left: 0;}
+.repair-part .plan.cate-3 ul.list li.part-25 {top: 0; margin-top: 325px; margin-left: 198px;}
+.repair-part .plan.cate-3 ul.list li.part-26 {top: 0; margin-top: 363px; margin-left: 98px;}
+.repair-part .plan.cate-3 ul.list li.part-27 {top: 0; margin-top: 420px; margin-left: 83px;}
+.repair-part .plan.cate-3 ul.list li.part-28 {top: 0; margin-top: 460px; margin-left: 10px;}
+.repair-part .plan.cate-3 ul.list li.part-29 {top: 0; margin-top: 460px; margin-left: 188px;}
+.repair-part .plan.cate-3 ul.list li.part-30 {top: 0; margin-top: 511px; margin-left: 98px;}
+
+/* 공통/화물 */
+/* 화물/좌 */
+.repair-part .plan.cate-4 ul.list li.part-1 {top: 0; margin-top: 80px; margin-left: 20px;}
+.repair-part .plan.cate-4 ul.list li.part-2 {top: 0; margin-top: 152px; margin-left: 0;}
+.repair-part .plan.cate-4 ul.list li.part-3 {top: 0; margin-top: 185px; margin-left: 0;}
+.repair-part .plan.cate-4 ul.list li.part-4 {top: 0; margin-top: 218px; margin-left: 0;}
+.repair-part .plan.cate-4 ul.list li.part-5 {top: 0; margin-top: 251px; margin-left: 0;}
+.repair-part .plan.cate-4 ul.list li.part-6 {top: 0; margin-top: 490px; margin-left: 0;}
+/* 화물/상 */
+.repair-part .plan.cate-4 ul.list li.part-7 {top: 0; margin-top: 45px; margin-left: 43px;}
+.repair-part .plan.cate-4 ul.list li.part-8 {top: 0; margin-top: 160px; margin-left: 43px;}
+.repair-part .plan.cate-4 ul.list li.part-9 {top: 0; margin-top: 199px; margin-left: 27px;}
+.repair-part .plan.cate-4 ul.list li.part-10 {top: 0; margin-top: 243px; margin-left: 43px;}
+.repair-part .plan.cate-4 ul.list li.part-11 {top: 0; margin-top: 400px; margin-left: 0;}
+.repair-part .plan.cate-4 ul.list li.part-12 {top: 0; margin-top: 525px; margin-left: 14px;}
+.repair-part .plan.cate-4 ul.list li.part-13 {top: 0; margin-top: 565px; margin-left: 43px;}
+/* 화물/우 */
+.repair-part .plan.cate-4 ul.list li.part-14 {top: 0; margin-top: 80px; margin-left: 68px;}
+.repair-part .plan.cate-4 ul.list li.part-15 {top: 0; margin-top: 152px; margin-left: 54px;}
+.repair-part .plan.cate-4 ul.list li.part-16 {top: 0; margin-top: 185px; margin-left: 97px;}
+.repair-part .plan.cate-4 ul.list li.part-17 {top: 0; margin-top: 218px; margin-left: 40px;}
+.repair-part .plan.cate-4 ul.list li.part-18 {top: 0; margin-top: 251px; margin-left: 66px;}
+.repair-part .plan.cate-4 ul.list li.part-19 {top: 0; margin-top: 490px; margin-left: 0;}
+/* 화물/하 */
+.repair-part .plan.cate-4 ul.list li.part-20 {top: 0; margin-top: 160px; margin-left: 0;}
+.repair-part .plan.cate-4 ul.list li.part-21 {top: 0; margin-top: 160px; margin-left: 205px;}
+.repair-part .plan.cate-4 ul.list li.part-22 {top: 0; margin-top: 247px; margin-left: 102px;}
+.repair-part .plan.cate-4 ul.list li.part-23 {top: 0; margin-top: 380px; margin-left: 0;}
+.repair-part .plan.cate-4 ul.list li.part-24 {top: 0; margin-top: 380px; margin-left: 205px;}
+.repair-part .plan.cate-4 ul.list li.part-25 {top: 0; margin-top: 512px; margin-left: 102px;}
+
+
+
+
+
+/* 상태정보/label 위치값/4단 ========== */
+/* 4단/승용차 */
+/* 승용차/좌 */
+.repair-part.l-4 .plan.cate-1 ul.list li.part-1,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-2,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-3,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-4,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-5,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-6 {left: 130px;}
+/* 승용차/상 */
+.repair-part.l-4 .plan.cate-1 ul.list li.part-7,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-8,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-9,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-10,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-11,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-12 {left: 400px;}
+/* 승용차/우 */
+.repair-part.l-4 .plan.cate-1 ul.list li.part-13,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-14,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-15,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-16,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-17,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-18 {left: 620px;}
+/* 승용차/하 */
+.repair-part.l-4 .plan.cate-1 ul.list li.part-19,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-20,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-21,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-22,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-23,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-24,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-25,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-26,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-27,
+.repair-part.l-4 .plan.cate-1 ul.list li.part-28 {left: 860px;}
+
+/* 4단/승합차 */
+/* 승합차/좌 */
+.repair-part.l-4 .plan.cate-2 ul.list li.part-1,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-2,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-3,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-4,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-5,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-6 {left: 120px;}
+/* 승합차/상 */
+.repair-part.l-4 .plan.cate-2 ul.list li.part-7,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-8,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-9,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-10,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-11,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-12 {left: 405px;}
+/* 승합차/우 */
+.repair-part.l-4 .plan.cate-2 ul.list li.part-13,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-14,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-15,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-16,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-17,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-18 {left: 610px;}
+/* 승합차/하 */
+.repair-part.l-4 .plan.cate-2 ul.list li.part-19,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-20,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-21,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-22,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-23,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-24,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-25,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-26,
+.repair-part.l-4 .plan.cate-2 ul.list li.part-27 {left: 860px;}
+
+/* 4단/픽업 */
+/* 픽업/좌 */
+.repair-part.l-4 .plan.cate-3 ul.list li.part-1,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-2,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-3,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-4,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-5,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-6 {left: 145px;}
+/* 픽업/상 */
+.repair-part.l-4 .plan.cate-3 ul.list li.part-7,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-8,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-9,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-10,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-11,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-12 {left: 395px;}
+/* 픽업/우 */
+.repair-part.l-4 .plan.cate-3 ul.list li.part-13,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-14,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-15,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-16,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-17,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-18,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-19 {left: 608px;}
+/* 픽업/하 */
+.repair-part.l-4 .plan.cate-3 ul.list li.part-20,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-21,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-22,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-23,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-24,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-25,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-26,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-27,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-28,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-29,
+.repair-part.l-4 .plan.cate-3 ul.list li.part-30 {left: 860px;}
+
+/* 4단/화물 */
+/* 화물/좌 */
+.repair-part.l-4 .plan.cate-4 ul.list li.part-1,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-2,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-3,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-4,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-5,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-6 {left: 160px;}
+/* 화물/상 */
+.repair-part.l-4 .plan.cate-4 ul.list li.part-7,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-8,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-9,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-10,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-11,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-12,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-13 {left: 380px;}
+/* 화물/우 */
+.repair-part.l-4 .plan.cate-4 ul.list li.part-14,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-15,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-16,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-17,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-18,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-19 {left: 582px;}
+/* 화물/하 */
+.repair-part.l-4 .plan.cate-4 ul.list li.part-20,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-21,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-22,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-23,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-24,
+.repair-part.l-4 .plan.cate-4 ul.list li.part-25 {left: 855px;}
+
+
+
+/* 상태정보/label 위치값/3단 ========== */
+/* 3단/승용차 */
+/* 승용차/좌 */
+.repair-part.l-3 .plan.cate-1 ul.list li.part-1,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-2,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-3,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-4,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-5,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-6 {left: 50px;}
+/* 승용차/상 */
+.repair-part.l-3 .plan.cate-1 ul.list li.part-7,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-8,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-9,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-10,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-11,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-12 {left: 320px;}
+/* 승용차/우 */
+.repair-part.l-3 .plan.cate-1 ul.list li.part-13,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-14,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-15,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-16,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-17,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-18 {left: 540px;}
+/* 승용차/하 */
+.repair-part.l-3 .plan.cate-1 ul.list li.part-19,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-20,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-21,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-22,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-23,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-24,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-25,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-26,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-27,
+.repair-part.l-3 .plan.cate-1 ul.list li.part-28 {top: 585px; left:216px;}
+
+/* 3단/승합차 */
+/* 승합차/좌 */
+.repair-part.l-3 .plan.cate-2 ul.list li.part-1,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-2,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-3,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-4,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-5,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-6 {left: 45px;}
+/* 승합차/상 */
+.repair-part.l-3 .plan.cate-2 ul.list li.part-7,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-8,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-9,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-10,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-11,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-12 {left: 327px;}
+/* 승합차/우 */
+.repair-part.l-3 .plan.cate-2 ul.list li.part-13,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-14,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-15,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-16,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-17,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-18 {left: 528px;}
+/* 승합차/하 */
+.repair-part.l-3 .plan.cate-2 ul.list li.part-19,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-20,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-21,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-22,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-23,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-24,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-25,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-26,
+.repair-part.l-3 .plan.cate-2 ul.list li.part-27 {top: 585px; left: 216px;}
+
+/* 3단/픽업 */
+/* 픽업/좌 */
+.repair-part.l-3 .plan.cate-3 ul.list li.part-1,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-2,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-3,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-4,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-5,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-6 {left: 65px;}
+/* 픽업/상 */
+.repair-part.l-3 .plan.cate-3 ul.list li.part-7,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-8,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-9,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-10,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-11,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-12 {left: 316px;}
+/* 픽업/우 */
+.repair-part.l-3 .plan.cate-3 ul.list li.part-13,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-14,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-15,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-16,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-17,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-18,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-19 {left: 530px;}
+/* 픽업/하 */
+.repair-part.l-3 .plan.cate-3 ul.list li.part-20,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-21,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-22,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-23,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-24,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-25,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-26,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-27,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-28,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-29,
+.repair-part.l-3 .plan.cate-3 ul.list li.part-30 {top: 586px; left: 217px;}
+
+/* 3단/화물 */
+/* 화물/좌 */
+.repair-part.l-3 .plan.cate-4 ul.list li.part-1,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-2,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-3,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-4,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-5,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-6 {left: 82px;}
+/* 화물/상 */
+.repair-part.l-3 .plan.cate-4 ul.list li.part-7,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-8,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-9,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-10,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-11,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-12,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-13 {left: 300px;}
+/* 화물/우 */
+.repair-part.l-3 .plan.cate-4 ul.list li.part-14,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-15,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-16,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-17,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-18,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-19 {left: 500px;}
+/* 화물/하 */
+.repair-part.l-3 .plan.cate-4 ul.list li.part-20,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-21,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-22,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-23,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-24,
+.repair-part.l-3 .plan.cate-4 ul.list li.part-25 {top: 576px; left: 215px;}
